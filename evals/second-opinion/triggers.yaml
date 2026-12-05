@@ -2,7 +2,11 @@ should:
   - Are you just agreeing with me? Argue the other side of shipping this on Friday.
   - Get me a second opinion on whether to rewrite the billing service or patch it
   - Have this press release checked by two independent reviewers before it goes out
+  - Get an advisor review of this rollout plan before I commit to it
+  - Run this by an advisor: should we drop the nightly build?
 should_not:
   - Review this pull request for bugs
   - What's the second-largest city in Canada?
   - Give me your opinion on this paragraph's tone
+  - Which model should the advisor subagent run on?
+  - Find me a fee-only financial advisor near Austin

@@ -27,3 +27,12 @@ Before adding a new skill, decide whether it belongs in one that exists. For a s
 pack, run `intake`; for an idea, follow agent-setup's "Before writing" check. If an existing skill
 produces the same kind of output, fold the new job into it or improve its description instead of
 adding a competitor. A new skill merges as `draft`; house rule 8 decides when it is `stable`.
+
+## After merging to main
+
+Run `sh install.sh` and then `sh install.sh --check` from the main checkout (with the same
+`--claude` or `--codex` flag if you install for one agent only). The check fails when a
+folder under `skills/` has no link in the agents' skill folders, so a new skill can't sit merged
+but unloadable. If the skills are also uploaded to claude.ai, run
+`python3 tools/check_uploads.py <synced plugins folder>` (usually
+`~/.claude/plugins/synced/<account id>/`) and re-upload any skill it lists as DRIFT.

@@ -13,3 +13,12 @@ Code read the same file. `install.sh` does not add these; they are yours to past
 
 **Why:** agents shorten long output to save space, and a placeholder looks finished. The gap shows
 up later, when the pasted code fails or the list is short.
+
+## Name the model on every subagent
+
+```markdown
+- Name the model (and effort, where the agent takes one) in every subagent spawn, and say the pick in one line before it. A subagent that inherits your model by default spends your strongest model on work a cheaper one does as well.
+```
+
+**Why:** the default copies the parent's model into every subagent, so a session on the strongest
+model runs its builders, sorters and searchers there too, and no one sees the choice being made.
