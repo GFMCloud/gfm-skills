@@ -1,6 +1,6 @@
 # Trials: second-opinion
 
-**2026-12-05: stable.** Graham parked the Codex gate (agent-retro R15), so house rule 8 no longer requires a Codex try. The Claude Code trials below passed on the current text. Any Codex cases below are optional checks.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15), and the trials below were ready for `stable`, but PR #3 then rewrote the Check job's review loop (steps 5 and 6, the report lines) and added "advisor" to the description, with only a listing probe after it. Open before `stable`: rerun the Check-job cases on Haiku (or Sonnet) and Opus on the current text.
 
 House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 

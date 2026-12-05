@@ -2,7 +2,7 @@
 name: second-opinion
 description: Gets independent second opinions (advisor reviews) on a decision, plan or draft from reviewers who never saw the conversation, and shows where they disagree. Use for go/no-go calls, tradeoffs, "am I anchored?", or checking work no test can check. Not for code review, facts or interviewing the user.
 metadata:
-  status: stable
+  status: draft
   codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
