@@ -121,8 +121,12 @@ Set it: <commands or settings, once per distinct model and effort>
 
 Acting on it:
 
-- **Subagents you start:** set their model and effort yourself, as recommended. Codex has no
-  per-subagent model setting: run each slice as its own `codex exec -m <model>` command instead.
+- **Subagents you start:** name the model in every spawn call, and its effort where the agent
+  takes one; never let a subagent inherit your model by default. Where an agent definition sets
+  a model on purpose, name that one. Say the pick in one line before the spawn, and put a model
+  line in any brief that will start more agents (for example "everyday tier builds, strong or top
+  tier reviews, fast tier sorts"). Codex has no per-subagent model setting: run each slice as its
+  own `codex exec -m <model>` command instead.
 - **The user's own session:** you can't switch the model you are running on. Give the command
   (`references/models.md` lists `/model`, `/effort` and the command-line flags for each agent).
 - **Defaults in config files** (`settings.json`, `config.toml`): ask first. If the `agent-setup`

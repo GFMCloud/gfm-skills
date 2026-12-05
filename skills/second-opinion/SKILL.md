@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: Gets independent second opinions on a decision, plan or draft from reviewers who never saw the conversation, and shows where they disagree. Use for go/no-go calls, tradeoffs, "am I anchored?", or checking work no test can check. Not for code review, facts or interviewing the user.
+description: Gets independent second opinions (advisor reviews) on a decision, plan or draft from reviewers who never saw the conversation, and shows where they disagree. Use for go/no-go calls, tradeoffs, "am I anchored?", or checking work no test can check. Not for code review, facts or interviewing the user.
 metadata:
   status: draft
   codex-check: "pending: not yet tried in Codex; must pass before stable"
@@ -39,7 +39,8 @@ Use the first of these your agent offers, and say which you used:
 
 Never fill in a missing reviewer yourself without that label. Each reviewer is a separate context;
 reviewers never see each other's answers. Where you can choose the model, use one that differs from
-the model that did the work; say which you used.
+the model that did the work (in Check, step 5 sets the model instead); say which you
+used.
 
 **The brief** holds the question or the draft, only the facts it needs (files, numbers, the spec),
 and the reviewer's role. Leave out your reasoning, your preference and how the work was produced.
@@ -85,13 +86,24 @@ The decision stays with the user. One round is the default; for another, ask a n
 3. **Gate:** it passes only when both reviewers pass every criterion. A problem only one reviewer
    found is still real; that miss is what the second reviewer is for.
 4. **Fix only what was flagged.** No rewrites, no improvements nobody asked for.
-5. **Review again with two new reviewers.** Stop after three rounds and hand the user the draft, the
-   open issues and the round history.
+5. **Review the fix, with the model sized to the round.** Rounds 1 and 2 use two new reviewers on
+   the strongest model you can reach, each given the whole draft. If round 1 or 2 passes, stop:
+   PASS. Each later round is one re-check on a cheaper everyday model, given only the previous
+   round's diff and the rubric lines it touched. The **final round** comes when a re-check passes
+   or finds nothing you can fix, or at round 8, whichever is first: two new reviewers on the
+   strongest model with the whole draft. If it passes: PASS. If it finds anything, fix what you
+   can verify, run those checks, and end as OPEN ITEMS, listing those fixes as not re-reviewed
+   and the rest as open: no further round.
+6. **From round 4, keep going only where you can verify.** At round 4, put what is still open in
+   the reply (each issue, its rubric line, the rounds it survived). Then keep fixing, without
+   waiting for the user, only issues you can verify yourself by running a test or a command. Every
+   other issue, and any issue that fails again after two fixes, stays on that list. With CLI-run
+   reviewers, say before starting that the loop runs at most 8 rounds (up to 11 runs).
 
 ```
-Check: <title>   rounds: <n>   result: PASS | HANDED BACK
-Round <n>: reviewer A <PASS|FAIL>, reviewer B <PASS|FAIL>; issues <n> (both found <n>, one found <n>)
-Fixed: <list>     Open: <list or none>     Not covered by the rubric: <list>
+Check: <title>   rounds: <n>   result: PASS | OPEN ITEMS
+Round <n> (<model>): reviewer A <PASS|FAIL>, reviewer B <PASS|FAIL> or re-check <PASS|FAIL>; issues <n> (both found <n>, one found <n>)
+Fixed: <list>     Open (no runnable check, failed twice, or past round 8): <list or none>     Not covered by the rubric: <list>
 ```
 
 This skill sends, publishes and merges nothing. If both reviewers pass everything on the first round,

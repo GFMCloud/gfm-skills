@@ -82,6 +82,10 @@ A new skill may only show up in a new session.
 - No secrets, no machine paths, no personal or employer names if anyone else will read it.
 - Then the evals, with the skill installed somewhere the trial can see it and the user's real setup
   can't be changed by the trial.
+- A fresh-agent review of the build follows the review loop in the `second-opinion` skill's Check
+  mode where it is installed; it sets which rounds get the strongest model and when the loop ends.
+- Once it merges, install it where the user's agents load skills and list the new link. A skill
+  no agent can load isn't shipped.
 
 ## Built-in helpers
 
