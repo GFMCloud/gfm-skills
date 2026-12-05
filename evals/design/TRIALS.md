@@ -7,7 +7,7 @@ House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Code
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code | 9 of 9 pass (3 cases x Haiku, Sonnet, Opus) after fixes. Built pages start with the `Brand:` line, pass `check_page.py` with no sideways scroll at 390px, and invent no content; redesigns keep every field, name and handler | 6 of 6 should, 6 of 6 near-miss (deck to `decks`, pipeline to `diagrams`, design doc to none) | done |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 Fixes from the trials: the description now covers critiques (one Haiku run didn't load the skill);
 a redesign with only the default brand keeps the page's own colours; screenshots go to
@@ -23,8 +23,7 @@ skill's folder with the project as the working directory. Rerun on the final ski
 (Haiku, Sonnet), redesign (Sonnet), new-landing-branded (Haiku), 4 of 4 pass.
 
 **Optional Codex check (not required for `stable` since 2026-12-05).** At minimum the `new-landing-branded` case, one
-"should" trigger and one near-miss. Then change `metadata.codex-check` in `SKILL.md` to `pass` and
-`status` to `stable`.
+"should" trigger and one near-miss. If run, record the result in `metadata.codex-check`.
 
 **2026-10-27, R12 real-task fixes (branch `fix/r12-trial-findings`):** SKILL.md text changed after
 real-task trials on private projects (logs kept outside this repo). Earlier counts in this file
@@ -45,7 +44,7 @@ linked study numbers are quoted. All trials on Opus (visual build).
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code (Opus) | 6 of 6 pass: `stock-landing-taste`, `juror-critique-frame` and `restaurant-onepage`, plus the host cases `new-landing-branded`, `redesign-signup` (treated as a form, ran with `--screen`, every field, id, action and handler kept) and `critique-pricing`. The first restaurant run searched no open collections; after the picture step was reworded, the rerun searched Wikimedia Commons, named four pictures with licences and downloaded none. `stock-landing-taste` and `juror-critique-frame` passed again on the final text | 4 of 4 should, 4 of 4 near-miss (deck to decks, pipeline to diagrams, design doc to second-opinion, launch check to deploy-verify). The description is unchanged, so these ran on the installed copy | **draft** |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 Baseline (the card's Opus probe, same prompts, design before this fold): the "properly designed"
 run kept the stock copy and moved to a paper ground with mono numbering; the restaurant page was a
@@ -64,7 +63,7 @@ Known limits: the frame checks are heuristics. A colour field, gradient or CSS s
 empty, so a picture needs `img`, `svg`, `canvas`, `role="img"` or a background image; FAQ
 questions set as a section's first `h2` count as titles.
 
-Codex runs owed for this fold (only with the maintainer's OK on the count): 3, namely
+Optional Codex runs for this fold (only with the maintainer's OK on the count): 3, namely
 `restaurant-onepage`, `juror-critique-frame` and `redesign-signup`.
 
 ## Directions fold (2026-10-28, branch `fold/design-directions`, on top of the taste-craft fold)
@@ -79,7 +78,7 @@ brand tokens file. All trials on Opus (visual build).
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code (Opus) | 3 of 3 pass: `no-brand-three-directions` (dealt three, chose split-stage for its drawn object, redealt the palette once with a reason), `no-brand-portfolio` (dealt, chose the direction that needs no photographs, scans left as NEEDS YOUR INPUT), `restyle-fresh-type-palette` (dealt, took type and palette only, every word and id kept). No run wrote a tokens file | The card's 3 triggers and its scrollback and brag near-misses, added to `triggers.yaml`: 3 of 3 should, 2 of 2 near-miss. The other 8 entries ran for the taste-craft fold with the same description | **draft** |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 Baseline (design without this fold, same prompts, Opus, installed copy): all three should-trigger
 runs picked their own look, and all three landed on a warm paper or sand ground (off-white paper with
@@ -95,7 +94,7 @@ pages people read) and the dealer's argument checks were fixed.
 Known limit: in a sandbox the checker's browser may not reach the font services, so its screenshots
 show the fallback fonts.
 
-Codex runs owed for this fold (only with the maintainer's OK on the count): 2, namely
+Optional Codex runs for this fold (only with the maintainer's OK on the count): 2, namely
 `no-brand-three-directions` and `restyle-fresh-type-palette`.
 
 ## Brief fold (2026-11-24, branch `fold/design-brief`)
@@ -131,7 +130,7 @@ options only when the notes hold a choice), and a page clipped a card at phone w
 | :--- | :--- | :--- | :--- |
 | Claude Code (Opus) | 3 of 3 pass, run on the final text. `brief-report`: answer and both steps on the first phone screen, old and new flow drawn, 9 checks in three groups, all 12 rulings in a toggle, 235 open words (the last section, toggles only, has no `data-shape`). `brief-comparison`: SVG tree and matrix, default card with copy buttons and none on the skipped tool, 15-row table in a toggle, every grid fact kept, 183 open words. `brief-small`: answered in chat, wrote no file | 3 new should, 1 new near-miss, not yet run | **draft** |
 | Claude Code (Haiku, Sonnet) | not run | not run | **pending** |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 **Known gaps in `check_page.py --brief`** (found in review, left for a later change):
 - An `<svg>` or `<table>` inside a closed `<details>` still satisfies a shape or counts toward the

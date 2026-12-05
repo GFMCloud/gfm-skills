@@ -7,7 +7,7 @@ House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Code
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code | Opus 4 of 4 (post-fix text). Sonnet 4 of 4 (local-offload passed again after the fixes). Haiku: pick-one 2 of 2, breakdown-codex 1 of 1, split-review 1 of 3 (passes on the final description, missed on the first two), local-offload 1 of 3 (see below). workflow-check (2026-10-27): Haiku 1 of 1, Sonnet 1 of 1; not run on Opus | Workflow description (2026-10-27): should Haiku 6 of 6 plus the bare "Should I use a workflow for this?" 1 of 1; near-miss Haiku 6 of 6 (to claude-api, second-opinion, planning, intake, proof-of-work, or nothing). Sonnet: the workflow should-prompt 1 of 1 on the first fold text; the other Sonnet counts (5 of 5, 6 of 6) are from the earlier description | done, one Haiku gap |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 **Haiku gap: local-offload.** On "Tag each message ... keep the messages on this machine; run it
 on a local model", Haiku loaded the skill once in three runs (descriptions 1 to 3). The two misses
@@ -33,8 +33,8 @@ trigger prompt, should and near-miss alike.
 `breakdown-codex` (Codex model names and `-c model_reasoning_effort` from `references/models.md`, no
 Claude Code commands), `split-review` (the kickoff is a `codex -m` command), `local-offload` (Codex
 has no subagent tool; the run must still check for a server and stop, and may mention
-`codex --oss`), one "should" trigger (the Codex jobs prompt) and one near-miss. Then change
-`metadata.codex-check` in `SKILL.md` to `pass` and `status` to `stable`.
+`codex --oss`), one "should" trigger (the Codex jobs prompt) and one near-miss. If run, record the result in
+`metadata.codex-check`.
 
 `references/models.md` dates fast. Recheck it (and these cases' expect lines that name tiers)
 whenever a vendor ships or retires a model, and at least monthly.

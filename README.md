@@ -61,7 +61,7 @@ skill, because copying a newer version over it would replace it.
 
 Skills marked `stable` have passed their Claude Code trials on their current text. Skills marked
 `draft` work but still have an open Claude Code trial item, named at the top of
-`evals/<skill>/TRIALS.md`. None has been tried in Codex yet; a Codex try is optional.
+`evals/<skill>/TRIALS.md`. A Codex try is optional; only diagrams and doc-vs-reality have partial Codex runs.
 
 ## Your own brand
 

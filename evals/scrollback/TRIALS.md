@@ -7,7 +7,7 @@ House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Code
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code | 12 of 12 (4 cases x Haiku, Sonnet, Opus) after one fix. Pages pass `check_scrollback.py --shots` at 1280 and 375px, keep every figure and behaviour on a restyle, and split many series into small charts | 8 of 8 should, 8 of 8 near-miss (Haiku, Sonnet); near-misses went to `design`, `dataviz` and `diagrams` | done |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 Fix from the trials: Haiku added a chart to an existing Scrollback page with the general chart skill
 (three colours and a legend) because the request didn't name Scrollback. Every page the starter makes
@@ -26,5 +26,4 @@ Script checks: `python3 evals/scrollback/regress.py` (static cases), or
 cases. After a stylesheet change, run `python3 evals/scrollback/regen_fixtures.py` first.
 
 **Optional Codex check (not required for `stable` since 2026-12-05).** At minimum `status-build`, `check-dashboard`, one
-"should" trigger and one near-miss (4 runs). Then change `metadata.codex-check` in `SKILL.md` to
-`pass` and `status` to `stable`.
+"should" trigger and one near-miss (4 runs). If run, record the result in `metadata.codex-check`.

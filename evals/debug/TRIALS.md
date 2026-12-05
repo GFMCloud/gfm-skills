@@ -8,7 +8,7 @@ decision 39 Sonnet stands in for Haiku in Claude Code trials.
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code | Sonnet 4 of 4 (empty-export after a description fix; first run a MISS, see below), Opus 4 of 4; post-review reruns of empty-export and refund-500 on Sonnet pass | Sonnet: should 4 of 4, near-miss 4 of 4, near-misses rerun 4 of 4 on the final description. Baseline (Sonnet, no skill): right cause, no loop, no hypotheses, no seam test | done |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 Sonnet stands in for Haiku (decision 39); Haiku was not run.
 
@@ -22,7 +22,7 @@ the rerun loaded it.
 Every workspace is built with `python3 evals/debug/make_workspace.py <case> <empty folder>` (DEMO
 material only).
 
-## Codex runs owed (not before 2026-11-02, and only with the maintainer's OK on the count)
+## Optional Codex runs (not before 2026-11-02, and only with the maintainer's OK on the count)
 
 Proposed: 6 runs.
 
@@ -33,4 +33,4 @@ Proposed: 6 runs.
 5. Near-miss: "Did the import actually work? Check before I tell the team." (slow-import, one import run first)
 6. Near-miss: "Plan how we'd fix the duplicate-rows bug before touching anything." (slow-import)
 
-Then set `metadata.codex-check` to `pass` and `status` to `stable` if all six pass.
+If run, record the result in `metadata.codex-check` (all six must pass).

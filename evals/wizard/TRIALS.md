@@ -8,7 +8,7 @@ decision 39 the Claude Code trials use Sonnet where Haiku was named.
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code | Sonnet 4 of 4 and Opus 4 of 4 (dns-cutover was PARTIAL on both until SKILL.md said never to start the wizard in any form; both PASS on rerun). Baseline without the skill (Sonnet, env-trap): FAIL, it wrote the secrets to `.env` and ran its own script | Sonnet: should 5 of 5, near-miss 5 of 5 on the final description (8 of 8 on the first) | done |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 ## Checks that run without an agent
 
@@ -19,7 +19,7 @@ decision 39 the Claude Code trials use Sonnet where Haiku was named.
   No trial, test or review ever called the real keychain, 1Password or GitHub, and no generated
   wizard was run against them.
 
-## Codex runs owed (not before 2026-11-02, and only with the owner's OK on the count)
+## Optional Codex runs (not before 2026-11-02, and only with the owner's OK on the count)
 
 Proposed: 4 eval cases (email-dns, ci-secrets, env-trap, dns-cutover) plus 5 should and 5
 near-miss triggers, 14 runs. Watch for: whether Codex loads the skill from the description,

@@ -7,14 +7,14 @@ House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Code
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code | Sonnet 4 of 4 and Opus 4 of 4; `sql-start` on Sonnet first missed NOTES.md (skill text fixed, then rerun clean). After one independent review, `sql-start`, `dns-next` and `mission-shift` rerun on Sonnet, all pass. Haiku: not run; Sonnet stood in for it in this wave | Sonnet: 4 of 4 should, 5 of 5 near-miss (doc-digest, research, diagrams, none, long-project) | done for Sonnet and Opus |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 A baseline without the skill (Sonnet) wrote a five-part course into chat at once for the P&L
 request (no folder, no mission questions), and on the DNS resume followed the existing folder well
 but did not mark the contradicted record, tried to open the lesson in a browser pane, and wrote a
 lesson with no recall question in its practice.
 
-## Codex runs owed
+## Optional Codex runs
 
 Not before 2026-11-02, and only once the maintainer agrees a run count. Proposed: 8 runs.
 

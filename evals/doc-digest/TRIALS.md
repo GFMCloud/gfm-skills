@@ -10,7 +10,7 @@ after any script change.
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code | Sonnet 4 of 4. Haiku 3 of 4: handbook-kb, deck-notes and policy-docx loaded and passed; chat-summary never loaded the skill (see below). Opus 4 of 4, run after the first independent review's fixes | Haiku 4 of 4 should on the current description (s3 needed it), 5 of 5 near-miss. Sonnet 4 of 4 should, 5 of 5 near-miss | done, one open trigger |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 **Open: Haiku answers "What are the main rules and costs in handbook.pdf? Just tell me here"
 without loading the skill.** Its answers were good (it read the PDF natively and flagged the
@@ -27,5 +27,5 @@ runs loaded the skill on that prompt. Sonnet loaded it. Don't retry these wordin
 native PDF reader, so these runs test the scripts' fallback path, which Claude Code runs mostly
 did not need. At minimum: `handbook-kb` (with and without pdftotext on the PATH, to exercise the
 built-in PDF reader), `deck-notes` (speaker notes), `policy-docx`, one "should" trigger and one
-near-miss (n4, the PDF rotation, which should go to Codex's own tools). Then change
-`metadata.codex-check` in `SKILL.md` to `pass` and `status` to `stable`.
+near-miss (n4, the PDF rotation, which should go to Codex's own tools). If run, record the result in
+`metadata.codex-check`.
