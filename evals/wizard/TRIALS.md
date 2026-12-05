@@ -1,6 +1,8 @@
 # Trials: wizard
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`. Since
+**2026-12-05: stable.** Graham parked the Codex gate (agent-retro R15), so house rule 8 no longer requires a Codex try. The Claude Code trials below passed on the current text. Any Codex cases below are optional checks.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05. Since
 decision 39 the Claude Code trials use Sonnet where Haiku was named.
 
 | Agent | Eval cases | Triggers | State |

@@ -1,6 +1,8 @@
 # Trials: doc-digest
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`. All
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: one open trigger in the Claude Code row.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05. All
 fixtures are DEMO documents built by `make_fixtures.py`; rebuild them with
 `uv run evals/doc-digest/make_fixtures.py` and rerun `python3 evals/doc-digest/test_scripts.py`
 after any script change.
@@ -21,7 +23,7 @@ runs loaded the skill on that prompt. Sonnet loaded it. Don't retry these wordin
 3. "Use when asked to summarise, digest or say what's in a PDF, ... (main points, rules, costs,
    dates) ..."
 
-**Still needed before `stable`: a Codex pass** (no Codex runs before 2026-11-02). Codex has no
+**Optional Codex check (not required for `stable` since 2026-12-05)** (no Codex runs before 2026-11-02). Codex has no
 native PDF reader, so these runs test the scripts' fallback path, which Claude Code runs mostly
 did not need. At minimum: `handbook-kb` (with and without pdftotext on the PATH, to exercise the
 built-in PDF reader), `deck-notes` (speaker notes), `policy-docx`, one "should" trigger and one

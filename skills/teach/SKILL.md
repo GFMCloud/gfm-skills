@@ -2,8 +2,8 @@
 name: teach
 description: Use when asked to teach me a topic over several sessions, set up lessons, or for the next lesson. Keeps a learning folder (why, sources, what has stuck) and writes short HTML lessons with practice. Not for one-off explanations, summaries (doc-digest), research or project work (long-project).
 metadata:
-  status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  status: stable
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Teach

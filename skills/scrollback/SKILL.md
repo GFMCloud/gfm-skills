@@ -2,8 +2,8 @@
 name: scrollback
 description: Builds, restyles, checks or edits pages (charts included) in Scrollback, a dark monospace terminal-style design system for dashboards, status pages, docs, invoices and logs. Use for "make it look like a terminal", "monospace look" or "Scrollback". Not for brand sites, decks or standalone charts.
 metadata:
-  status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  status: stable
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Scrollback

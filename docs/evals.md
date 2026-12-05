@@ -34,5 +34,5 @@ should_not:
 ## How to run them
 
 There is no runner yet. Run each case by hand in a fresh session of each agent (Claude Code with
-Haiku, Sonnet and Opus, and Codex), with only this library installed, and note the result next to the
+Haiku, Sonnet and Opus, and Codex when you can), with only this library installed, and note the result next to the
 case. Record a baseline without the skill first, so a gain can be told apart from noise.

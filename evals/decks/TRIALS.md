@@ -1,6 +1,8 @@
 # Trials: decks
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: the R12 text change needs its triggers and cases rerun in Claude Code.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
@@ -13,7 +15,7 @@ validator now falls back to a single-process Chromium, which starts inside the s
 example passes and a planted overflowing slide fails, both sandboxed). A missing or mismatched browser
 now gets a one-line install command instead of a stack trace.
 
-**Still needed before `stable`: a Codex pass.** At minimum the `build-branded` case, one "should"
+**Optional Codex check (not required for `stable` since 2026-12-05).** At minimum the `build-branded` case, one "should"
 trigger and one near-miss. Then change `metadata.codex-check` in `SKILL.md` to `pass` and `status`
 to `stable`.
 

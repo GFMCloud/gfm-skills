@@ -3,7 +3,7 @@ name: deploy-verify
 description: Deploys a change to staging or production and proves it works where users reach it, fixing and redeploying as needed. Also smoke tests, pre-launch site reviews, host moves. Use for "deploy this", "the deploy didn't take", "is the site ready?". Not for confirming a past deploy, planning or design.
 metadata:
   status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Deploy and verify

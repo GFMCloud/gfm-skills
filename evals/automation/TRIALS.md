@@ -1,6 +1,8 @@
 # Trials: automation
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: open items in the Claude Code row.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
@@ -21,7 +23,7 @@ regression cases in `regress.sh`.
 
 Helper scripts: `bash evals/automation/regress.sh` from the repo root (standard library only).
 
-**Still needed before `stable`: a Codex pass.** At minimum `nightly-backup` (launchd job and proof
+**Optional Codex check (not required for `stable` since 2026-12-05).** At minimum `nightly-backup` (launchd job and proof
 runs), `overnight-loop` (gate with `codex exec` as the agent step), one "should" trigger (the price
 watch) and one near-miss (the backup-log question). Codex reads `SKILL.md` the same way, but the
 runner reference's agent-step flags for `codex exec` were never run here. Then change

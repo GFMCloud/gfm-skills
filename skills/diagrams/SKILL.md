@@ -4,7 +4,7 @@ description: Builds a clickable HTML architecture diagram of a system, pipeline 
 metadata:
   status: draft
   brand: "true"
-  codex-check: "pending: not yet tried in Codex triggers; must pass before stable"
+  codex-check: "partly run (see TRIALS.md); optional since 2026-12-05 (house rule 8)"
 ---
 
 # Diagrams

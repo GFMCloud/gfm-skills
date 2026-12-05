@@ -4,7 +4,7 @@ description: Use when asked which model or effort fits a task, subagent or proje
 compatibility: Model facts live in references/models.md with the date they were checked; rechecking them needs web access. Local offload needs a local model server (Ollama, LM Studio or llama.cpp) and Python 3.9 or later.
 metadata:
   status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Model choice

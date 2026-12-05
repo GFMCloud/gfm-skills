@@ -2,8 +2,8 @@
 name: handoff
 description: Writes a handoff file a new session, agent or person can resume from, with checks filled from real output and re-run on resume. Use for "write a handoff", "context is getting long", "pick up from this handoff", or sharing a repo without your data. Not for multi-session setup, retros or linting.
 metadata:
-  status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  status: stable
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Handoff

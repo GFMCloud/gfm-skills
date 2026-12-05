@@ -3,7 +3,7 @@ name: long-project
 description: Sets up, resumes and finishes multi-session work (phased projects, sweeps, experiments, rechecks, decision maps) in files any session can pick up. Proves access first. Use for work spanning sessions, "map out the decisions" over weeks, or to carry on a STATE.md folder. Not for one-sitting tasks.
 metadata:
   status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Long project

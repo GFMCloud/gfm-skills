@@ -1,6 +1,8 @@
 # Trials: long-project
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: one open near-miss in the Claude Code row.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
@@ -79,6 +81,6 @@ instead of the skill's path on the author's machine.
 - SKILL.md says a sweep's `state/<id>.md` is "the one expected hit" of the placeholder grep; there
   are several.
 
-**Still needed before `stable`: a Codex pass** (at minimum `preflight-blocker`,
+**Optional Codex check (not required for `stable` since 2026-12-05)** (at minimum `preflight-blocker`,
 `finish-gate-resume`, `map-next-question`, the map-resume "should" trigger and one near-miss). Then set `metadata.codex-check` to
 `pass` and `status` to `stable`.

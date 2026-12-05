@@ -2,8 +2,8 @@
 name: doc-vs-reality
 description: Checks a document's factual claims (counts, paths, commands, versions, status words) against the files or system it describes, with evidence. Use when asked if a README, spec or status note is still accurate. Not for writing docs or outside-world facts.
 metadata:
-  status: draft
-  codex-check: "pending: not yet tried in Codex triggers; must pass before stable"
+  status: stable
+  codex-check: "partly run (see TRIALS.md); optional since 2026-12-05 (house rule 8)"
 ---
 
 # Doc vs reality

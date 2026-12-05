@@ -1,6 +1,8 @@
 # Trials: retro
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: stable.** Graham parked the Codex gate (agent-retro R15), so house rule 8 no longer requires a Codex try. The Claude Code trials below passed on the current text. Any Codex cases below are optional checks.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
@@ -10,7 +12,7 @@ House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `st
 
 Sonnet stands in for Haiku from the fold on.
 
-**Still needed before `stable`: a Codex pass.** At minimum the `recurring-failure`, `lost-time` and
+**Optional Codex check (not required for `stable` since 2026-12-05).** At minimum the `recurring-failure`, `lost-time` and
 `unwired-check` cases, one "should" trigger and the "Which lines in my AGENTS.md don't change
 anything?" near-miss (5 runs). Then change `metadata.codex-check` in `SKILL.md` to `pass` and
 `status` to `stable`.

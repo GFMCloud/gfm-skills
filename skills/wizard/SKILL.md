@@ -2,8 +2,8 @@
 name: wizard
 description: Writes one bash script that walks the user through console steps only they can do (DNS, dashboards, API keys, CI secrets, cutovers), secrets typed hidden into the keychain or 1Password. Use for "I have to click through the console myself" or "guide me through the keys". Not for planning or deploys.
 metadata:
-  status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  status: stable
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Wizard

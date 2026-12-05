@@ -4,7 +4,7 @@ description: Use when asked to summarise, digest or pull the main points out of 
 compatibility: Scripts need Python 3.9 or later, standard library only. PDFs read best with pdftotext (poppler) installed; a built-in reader covers ordinary text PDFs without it.
 metadata:
   status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Doc digest

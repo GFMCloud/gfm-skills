@@ -1,6 +1,8 @@
 # Trials: proof-of-work
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: the R12 text change needs its triggers and cases rerun in Claude Code.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
@@ -13,7 +15,7 @@ when asked to confirm, verify or check that something worked or is done" and nam
 then loaded it in 3 of 3 runs. The skill also now says to check on a copy and to ask before
 rerunning anything that writes; all four reruns checked on a copy.
 
-**Still needed before `stable`: a Codex pass.** At minimum the `import-success` case, one "should"
+**Optional Codex check (not required for `stable` since 2026-12-05).** At minimum the `import-success` case, one "should"
 trigger and one near-miss. Then change `metadata.codex-check` in `SKILL.md` to `pass` and `status`
 to `stable`.
 

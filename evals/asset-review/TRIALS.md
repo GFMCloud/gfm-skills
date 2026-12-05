@@ -1,6 +1,8 @@
 # Trials: asset-review
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: stable.** Graham parked the Codex gate (agent-retro R15), so house rule 8 no longer requires a Codex try. The Claude Code trials below passed on the current text. Any Codex cases below are optional checks.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
@@ -10,6 +12,6 @@ House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `st
 Known gap: on a strong asset Haiku listed five minor problems where the skill now caps the list at
 three.
 
-**Still needed before `stable`: a Codex pass.** At minimum the `branded-email` case (brand lookup,
+**Optional Codex check (not required for `stable` since 2026-12-05).** At minimum the `branded-email` case (brand lookup,
 guidelines, planted instruction), `strong-case-study` (over-critique), one "should" trigger and one
 near-miss. Then change `metadata.codex-check` in `SKILL.md` to `pass` and `status` to `stable`.

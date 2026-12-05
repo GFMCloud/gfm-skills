@@ -3,7 +3,7 @@ name: automation
 description: Use when asked to automate a task, run it on a schedule or on each push, "tell me when X changes", or leave an agent fixing something unattended until a check passes. Writes the job, limits and install steps as files, proves it runs, installs nothing. Not for one-off checks, deploys or agent hooks.
 metadata:
   status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Automation

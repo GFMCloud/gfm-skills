@@ -2,8 +2,8 @@
 name: intake
 description: Reviews a repo, tool, skill pack or article someone shared and gives a verdict on adopting it, with evidence, risks and overlap with what you already use. Use when asked "is this worth it?" about a link or folder. Not for reviewing your own code or market research.
 metadata:
-  status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  status: stable
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Intake

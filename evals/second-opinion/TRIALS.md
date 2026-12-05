@@ -1,6 +1,8 @@
 # Trials: second-opinion
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: stable.** Graham parked the Codex gate (agent-retro R15), so house rule 8 no longer requires a Codex try. The Claude Code trials below passed on the current text. Any Codex cases below are optional checks.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
@@ -10,7 +12,7 @@ House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `st
 Subagents could start subagents in these runs, so the voices and reviewers were real fresh contexts,
 mostly on a different model from the caller. The skill's fallback (no subagents) was not exercised.
 
-**Still needed before `stable`: a Codex pass.** At minimum the `db-decision` case (to see which
+**Optional Codex check (not required for `stable` since 2026-12-05).** At minimum the `db-decision` case (to see which
 reviewer route Codex takes), one "should" trigger and one near-miss. Then change
 `metadata.codex-check` in `SKILL.md` to `pass` and `status` to `stable`.
 

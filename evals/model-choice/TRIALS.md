@@ -1,6 +1,8 @@
 # Trials: model-choice
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: one Haiku gap in the Claude Code row.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
@@ -27,7 +29,7 @@ added after an Opus run tried a sandbox bypass. Rerun local-offload on Opus at t
 Trigger workspace: copy `files/trigger-project/` (all demo files) into the working folder for every
 trigger prompt, should and near-miss alike.
 
-**Still needed before `stable`: a Codex pass** (no Codex runs before 2026-11-02). At minimum:
+**Optional Codex check (not required for `stable` since 2026-12-05)** (no Codex runs before 2026-11-02). At minimum:
 `breakdown-codex` (Codex model names and `-c model_reasoning_effort` from `references/models.md`, no
 Claude Code commands), `split-review` (the kickoff is a `codex -m` command), `local-offload` (Codex
 has no subagent tool; the run must still check for a server and stop, and may mention

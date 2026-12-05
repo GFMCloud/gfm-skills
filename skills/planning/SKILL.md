@@ -3,7 +3,7 @@ name: planning
 description: Plans a change or build (goal, done-check, assumptions, risks, steps) and stops for a yes. Use for "plan this first", "how should we build X?", specs or slices, or before deleting data or touching access, DNS, mail, money, schemas. Not for multi-session work, plan reviews, interviews, console steps.
 metadata:
   status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Planning

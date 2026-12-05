@@ -1,6 +1,8 @@
 # Trials: scrollback
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: stable.** Graham parked the Codex gate (agent-retro R15), so house rule 8 no longer requires a Codex try. The Claude Code trials below passed on the current text. Any Codex cases below are optional checks.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
@@ -23,6 +25,6 @@ Script checks: `python3 evals/scrollback/regress.py` (static cases), or
 `uv run --with playwright python evals/scrollback/regress.py --shots` to add the render and print
 cases. After a stylesheet change, run `python3 evals/scrollback/regen_fixtures.py` first.
 
-**Still needed before `stable`: a Codex pass.** At minimum `status-build`, `check-dashboard`, one
+**Optional Codex check (not required for `stable` since 2026-12-05).** At minimum `status-build`, `check-dashboard`, one
 "should" trigger and one near-miss (4 runs). Then change `metadata.codex-check` in `SKILL.md` to
 `pass` and `status` to `stable`.

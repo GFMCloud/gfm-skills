@@ -1,6 +1,8 @@
 # Trials: planning
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: Claude Code trials still marked draft.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
@@ -11,7 +13,7 @@ Known limit: the description lists risky kinds of change (deleting data, access,
 schema), so it loads when the request names one. A request that hides the risk ("set KEEP_COUNT to
 7") does not load it on Haiku or Sonnet; both models still warned about the deletions it would cause.
 
-**Still needed before `stable`: a Codex pass** (at minimum `risky-retention`, `new-build-class`,
+**Optional Codex check (not required for `stable` since 2026-12-05)** (at minimum `risky-retention`, `new-build-class`,
 `plan-then-do`, one "should" trigger and one near-miss), and a decision on Haiku's trivial-plan
 length. Then set `metadata.codex-check` to `pass` and `status` to `stable`.
 

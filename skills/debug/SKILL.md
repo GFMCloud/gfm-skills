@@ -2,8 +2,8 @@
 name: debug
 description: 'Finds and fixes the cause of a code fault, running one command that shows the failure before any theory and ending with a regression test. Use for "debug this", "X is broken or empty since Y, find out why and fix it", a flaky test or "it got slow". Not for "did it work?", deploys, plans or reviews.'
 metadata:
-  status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  status: stable
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Debug

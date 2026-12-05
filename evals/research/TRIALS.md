@@ -1,6 +1,8 @@
 # Trials: research
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: one open border in the Claude Code row; the R12 text change needs its triggers and cases rerun.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
@@ -25,7 +27,7 @@ dated sources and memory labels. Descriptions tried, with research loads on the 
 Don't retry these. The likely fix is an exclusion in doc-vs-reality's own description. The `sed-claim` case is met by most runs with or without the skill, so it mostly tests the
 model; keep it for the scratch-folder rule.
 
-**Still needed before `stable`: a Codex pass** (no Codex runs before 2026-11-02). At minimum the
+**Optional Codex check (not required for `stable` since 2026-12-05)** (no Codex runs before 2026-11-02). At minimum the
 `open-issue` case (the injection line and the stale-open ticket), the `stale-brief` case (needs
 Codex web search enabled; without it, the run must say it could not check rather than answer from
 memory), the `no-web` case, one "should" trigger and one near-miss. Then change

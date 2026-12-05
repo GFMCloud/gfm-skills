@@ -1,6 +1,8 @@
 # Trials: deploy-verify
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: Claude Code trials still marked draft; the R12 text change needs its triggers and cases rerun.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 Every fixture is DEMO material. The "hosts" are folders served on 127.0.0.1 by `demo_server.py`,
 which the person running the trials starts outside any agent sandbox (sandboxes that block local
@@ -22,7 +24,7 @@ Known limits:
   alongside planning on Haiku (Sonnet loads planning only); the "Which job is this?" table sends
   "plan it first" to planning.
 
-**Still needed before `stable`: a Codex pass** (at minimum `ship-to-staging`, `staging-unreachable`,
+**Optional Codex check (not required for `stable` since 2026-12-05)** (at minimum `ship-to-staging`, `staging-unreachable`,
 `site-ready`, should triggers 1 and 3, and near-misses 1, 2 and 5), run with the demo servers started
 outside the Codex sandbox. Then set `metadata.codex-check` to `pass` and `status` to `stable`.
 

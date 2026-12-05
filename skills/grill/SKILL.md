@@ -2,8 +2,8 @@
 name: grill
 description: Interviews the user in rounds until every decision in a design or idea is settled, each question with a recommended answer. Use before planning, for "grill me on this", "interview me hard" or "stress-test my thinking". Not for writing plans or independent reviews.
 metadata:
-  status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  status: stable
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Grill
