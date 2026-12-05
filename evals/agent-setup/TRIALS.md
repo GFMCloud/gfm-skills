@@ -62,7 +62,7 @@ Case `local-note` uses `files/local-note/`, then `prepare.sh local-note`.
 Cases `tighten-skill`, `writing-audit` and `description-rewrite` (the writing checks in
 `references/writing.md`) use `files/<case>/` with no prepare step.
 
-## Codex runs still owed
+## Optional Codex runs
 
 No Codex runs yet (the allowance is used up until 2026-11-02; each batch needs the maintainer's OK
 on a run count). At minimum: `force-push` (including whether `codex execpolicy check` runs),

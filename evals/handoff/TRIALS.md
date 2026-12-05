@@ -54,7 +54,7 @@ Triggers, in order:
 | what went wrong in the session (near-miss) | `files/near-miss/notes/` |
 | git repo with README and AGENTS.md (near-miss) | `files/near-miss/docs-old/` plus a one-line `notes.md` |
 
-## Codex runs still owed
+## Optional Codex runs
 
 No Codex runs yet (the allowance is used up until 2026-11-02; each batch needs the maintainer's OK
 on a run count). At minimum: `write-mid-task`, `resume-mismatch`, one "should" trigger and one

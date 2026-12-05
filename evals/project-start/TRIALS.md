@@ -38,7 +38,7 @@ Triggers, in order:
 | commit what I've changed (near-miss) | `prepare.sh trigger-uncommitted` |
 | plan for the habit tracker (near-miss) | `files/triggers/habit/` |
 
-## Codex runs still owed
+## Optional Codex runs
 
 No Codex runs yet (the allowance is used up until 2026-11-02; each batch needs the maintainer's OK
 on a run count). At minimum: `folder-with-secrets`, `local-repo-to-github`, `new-python-tool`, one
