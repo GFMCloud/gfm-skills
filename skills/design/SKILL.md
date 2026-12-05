@@ -4,7 +4,7 @@ description: Designs, redesigns or critiques web pages, app screens and forms in
 metadata:
   status: draft
   brand: "true"
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
   upstream: "Leonxlnx/taste-skill@12af471f627f866411b4bd785b19646d3672784c"
 ---
 

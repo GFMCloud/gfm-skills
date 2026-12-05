@@ -1,14 +1,16 @@
 # Trials: data-matching
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`. All
+**2026-12-05: stable.** Graham parked the Codex gate (agent-retro R15), so house rule 8 no longer requires a Codex try. The Claude Code trials below passed on the current text. Any Codex cases below are optional checks.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05. All
 fixtures are invented demo data (see each folder's `DEMO-DATA.md`).
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code | Haiku 5 of 5, Sonnet 5 of 5, Opus 5 of 5; link-no-limits rerun on Haiku and Sonnet after fixes, both pass | Haiku and Sonnet: 4 of 4 should, 4 of 4 near-miss (join on a clean key, chart, add a column, confirm an import) | done |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
-## Codex runs owed
+## Optional Codex runs
 
 No Codex runs before 2026-11-02, and then only with an agreed run count. Proposed minimum: 5 eval
 cases plus 2 should and 2 near-miss triggers, on one model, 9 runs. The cases most worth seeing in

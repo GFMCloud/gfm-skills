@@ -3,7 +3,7 @@ name: agent-setup
 description: Use when asked to make or tighten a skill or its description, add or trim rules in AGENTS.md or CLAUDE.md, allow or block a command, cut permission prompts, add a guard hook, or check which skills overlap, in Claude Code or Codex. Tests first. Not for others' packs, retros, new repos or schedules.
 metadata:
   status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Agent setup

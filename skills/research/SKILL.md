@@ -4,7 +4,7 @@ description: Use when asked to research or look something up, or whether a claim
 compatibility: Needs a web search or page fetch tool for most questions; without one it says so and reports what it could not check.
 metadata:
   status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Research

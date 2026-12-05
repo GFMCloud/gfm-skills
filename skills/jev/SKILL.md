@@ -3,8 +3,8 @@ name: jev
 description: Use when asked to use TypeSafe's Jev in a project, "where could Jev help?", "add a Jev check", or whether a Jev judgment could replace an LLM call or review step. Finds real fits, then builds a fail-closed Jev step scored against past decisions. Not for picking a model or matching two lists.
 compatibility: Needs a TypeSafe API key for real calls and Python 3.10 or later with the typesafe-sdk package in the project. Fit checks, drafting and the offline gate test need neither.
 metadata:
-  status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  status: stable
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Jev

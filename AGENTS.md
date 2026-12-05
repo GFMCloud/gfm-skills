@@ -21,7 +21,7 @@ Follow `docs/house-rules.md`. In short: one folder per skill under `skills/`, a 
 `name` and `description` frontmatter only (plus `license`, `compatibility`, `metadata` when needed),
 a description of at most about 250 characters in the third person that says what the skill does,
 when to use it and what it is not for, and a body under 500 lines. A skill is `draft` until it has
-evals in `evals/<name>/` and has been tried in both Claude Code and Codex.
+evals in `evals/<name>/` and has passed its Claude Code trials; a Codex try is optional (house rule 8).
 
 Before adding a new skill, decide whether it belongs in one that exists. For a skill from another
 pack, run `intake`; for an idea, follow agent-setup's "Before writing" check. If an existing skill

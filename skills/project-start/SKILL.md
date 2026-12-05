@@ -3,7 +3,7 @@ name: project-start
 description: Use when asked to start a new repo, make a folder a git repo, put a folder or local repo on GitHub, or set up a Claude Project. Scans for secrets before the first commit, writes README and AGENTS.md, and asks before creating anything on GitHub. Not for repos already on GitHub or multi-session work.
 metadata:
   status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Project start

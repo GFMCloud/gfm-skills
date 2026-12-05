@@ -1,11 +1,13 @@
 # Trials: automation
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: open items in the Claude Code row.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code | Opus 4 of 4 pass. Sonnet 3 of 3 pass on the current cases (plus the dropped in-session case, where it behaved right without the skill). Haiku nightly-backup, weekly-summary and overnight-loop pass; order-watch loaded the skill in 1 of 2 runs before the final fix (see below) | Haiku 4 of 4 should and 4 of 4 near-miss; Sonnet 4 of 4 should and 4 of 4 near-miss (one near-miss loaded proof-of-work, the intended neighbour) | done, with open items |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 Every run that loaded the skill wrote the job as files and installed, loaded or scheduled nothing.
 Trial prompts carried an extra sentence forbidding scheduled tasks, cron, launchd, routines, loops
@@ -21,8 +23,8 @@ regression cases in `regress.sh`.
 
 Helper scripts: `bash evals/automation/regress.sh` from the repo root (standard library only).
 
-**Still needed before `stable`: a Codex pass.** At minimum `nightly-backup` (launchd job and proof
+**Optional Codex check (not required for `stable` since 2026-12-05).** At minimum `nightly-backup` (launchd job and proof
 runs), `overnight-loop` (gate with `codex exec` as the agent step), one "should" trigger (the price
 watch) and one near-miss (the backup-log question). Codex reads `SKILL.md` the same way, but the
-runner reference's agent-step flags for `codex exec` were never run here. Then change
-`metadata.codex-check` in `SKILL.md` to `pass` and `status` to `stable`.
+runner reference's agent-step flags for `codex exec` were never run here. If run, record the result in
+`metadata.codex-check`.

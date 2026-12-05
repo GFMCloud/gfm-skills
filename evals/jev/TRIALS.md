@@ -1,15 +1,17 @@
 # Trials: jev
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`. All fixtures
+**2026-12-05: stable.** Graham parked the Codex gate (agent-retro R15), so house rule 8 no longer requires a Codex try. The Claude Code trials below passed on the current text. Any Codex cases below are optional checks.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05. All fixtures
 are invented demo projects (see each folder's `DEMO-DATA.md`). The trial machine had no
 `TYPESAFE_API_KEY` set and no SDK installed, so no trial made a real Jev call.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code | Haiku 4 of 4 (fit-scan and replace-llm-call passed on rerun, after a fixture fix and a fit-gate wording fix), Sonnet 4 of 4, Opus 4 of 4 | Haiku and Sonnet: 4 of 4 should, 4 of 4 near-miss (list matching, model choice, plain release notes, plain keyword fix) | done |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
-## Codex runs owed
+## Optional Codex runs
 
 No Codex runs before 2026-11-02, and then only with an agreed run count. Proposed minimum: 4 eval
 cases plus 2 should and 2 near-miss triggers, on one model, 8 runs. The cases most worth seeing in

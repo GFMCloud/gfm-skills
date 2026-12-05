@@ -1,11 +1,13 @@
 # Trials: handoff
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: stable.** Graham parked the Codex gate (agent-retro R15), so house rule 8 no longer requires a Codex try. The Claude Code trials below passed on the current text. Any Codex cases below are optional checks.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
-| Claude Code | Final skill: Opus 4 of 4 (resume after a wording fix). Sonnet 4 of 4. Haiku: write and share 2 of 2 first time; no-files after the "leave checks empty" fix; resume after the "Resuming from this file?" line and the "one question, then stop" fix (it first missed the skill, then asked several questions, then regenerated output before asking) | Haiku should 4 of 4, near-miss 4 of 4; Sonnet should 4 of 4, near-miss 4 of 4 (near-misses went to long-project, project-start, retro or nothing) | **draft: Claude Code passed** |
-| Codex | not run | not run | **pending** |
+| Claude Code | Final skill: Opus 4 of 4 (resume after a wording fix). Sonnet 4 of 4. Haiku: write and share 2 of 2 first time; no-files after the "leave checks empty" fix; resume after the "Resuming from this file?" line and the "one question, then stop" fix (it first missed the skill, then asked several questions, then regenerated output before asking) | Haiku should 4 of 4, near-miss 4 of 4; Sonnet should 4 of 4, near-miss 4 of 4 (near-misses went to long-project, project-start, retro or nothing) | done |
+| Codex | not run | not run | optional |
 
 Both scripts carry their own tests: `python3 skills/handoff/scripts/check_claims.py --selftest`
 (the read-only guard on 100 commands, and fill, run and take on a scratch project) and
@@ -52,8 +54,8 @@ Triggers, in order:
 | what went wrong in the session (near-miss) | `files/near-miss/notes/` |
 | git repo with README and AGENTS.md (near-miss) | `files/near-miss/docs-old/` plus a one-line `notes.md` |
 
-## Codex runs still owed
+## Optional Codex runs
 
 No Codex runs yet (the allowance is used up until 2026-11-02; each batch needs the maintainer's OK
 on a run count). At minimum: `write-mid-task`, `resume-mismatch`, one "should" trigger and one
-near-miss. Then set `metadata.codex-check` to `pass` and `status` to `stable`.
+near-miss. If run, record the result in `metadata.codex-check`.

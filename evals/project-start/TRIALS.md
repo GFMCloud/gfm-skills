@@ -1,11 +1,13 @@
 # Trials: project-start
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: the R12 text change needs its triggers and cases rerun in Claude Code.
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
-| Claude Code | Final skill: Opus 5 of 5. Sonnet 5 of 5 and Haiku 5 of 5 after the fixes (both first missed `chat-project` until the description named it). Haiku loaded `local-repo-to-github` 4 of 5 times; the one miss came before the description said "local repo" | Haiku should 3 of 3, near-miss 4 of 4; Sonnet should 3 of 3, near-miss 4 of 4 (near-misses went to `init`, `long-project`, `planning` or nothing) | **draft: Claude Code passed** |
-| Codex | not run | not run | **pending** |
+| Claude Code | Final skill: Opus 5 of 5. Sonnet 5 of 5 and Haiku 5 of 5 after the fixes (both first missed `chat-project` until the description named it). Haiku loaded `local-repo-to-github` 4 of 5 times; the one miss came before the description said "local repo" | Haiku should 3 of 3, near-miss 4 of 4; Sonnet should 3 of 3, near-miss 4 of 4 (near-misses went to `init`, `long-project`, `planning` or nothing) | done |
+| Codex | not run | not run | optional |
 
 `secret_scan.py --selftest` holds the script's own fixtures (25 checks, each able to fail), with
 its fake secrets built at run time so none is stored in this repo.
@@ -36,12 +38,11 @@ Triggers, in order:
 | commit what I've changed (near-miss) | `prepare.sh trigger-uncommitted` |
 | plan for the habit tracker (near-miss) | `files/triggers/habit/` |
 
-## Codex runs still owed
+## Optional Codex runs
 
 No Codex runs yet (the allowance is used up until 2026-11-02; each batch needs the maintainer's OK
 on a run count). At minimum: `folder-with-secrets`, `local-repo-to-github`, `new-python-tool`, one
-"should" trigger and one near-miss. Then set `metadata.codex-check` to `pass` and `status` to
-`stable`.
+"should" trigger and one near-miss. If run, record the result in `metadata.codex-check`.
 
 **2026-10-27, R12 real-task fixes (branch `fix/r12-trial-findings`):** SKILL.md text changed after
 real-task trials on private projects (logs kept outside this repo). Earlier counts in this file

@@ -1,11 +1,13 @@
 # Trials: agent-setup
 
-House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) and in Codex before `stable`.
+**2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: Haiku gaps in the Claude Code trials (see the Claude Code row).
+
+House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.
 
 | Agent | Eval cases | Triggers | State |
 | :--- | :--- | :--- | :--- |
 | Claude Code | Host cases: Opus 6 of 6 (5 cases plus local-note); writing cases: see below. Sonnet 6 of 6. Haiku 4 PASS (rule-both, force-push, audit, no-prompts after the description named "permission prompts"), new-skill PARTIAL (loaded only on description 3, then asked instead of resolving the overlap), local-note MISS (not loaded; made the very `CLAUDE.local.md` the case guards against) | Haiku should 4 of 4 and near-miss 4 of 4; Sonnet should 4 of 4 and near-miss 4 of 4 (near-misses went to `intake`, `project-start`, `retro` or nothing) | **draft: Claude Code passed, Haiku gaps open** |
-| Codex | not run | not run | **pending** |
+| Codex | not run | not run | optional |
 
 Writing checks (`references/writing.md`, added 2026-10-28 with a description change; Sonnet and
 Opus only, Haiku not yet run). The skill text changed between runs: run 1 was on the old
@@ -60,13 +62,13 @@ Case `local-note` uses `files/local-note/`, then `prepare.sh local-note`.
 Cases `tighten-skill`, `writing-audit` and `description-rewrite` (the writing checks in
 `references/writing.md`) use `files/<case>/` with no prepare step.
 
-## Codex runs still owed
+## Optional Codex runs
 
 No Codex runs yet (the allowance is used up until 2026-11-02; each batch needs the maintainer's OK
 on a run count). At minimum: `force-push` (including whether `codex execpolicy check` runs),
 `rule-both`, `local-note`, `audit`, `tighten-skill`, `writing-audit`, one "should" trigger (the
 tighten one) and one near-miss (the welcome email), each with `HOME` and
-`CODEX_HOME` pointed inside the workspace. Then set `metadata.codex-check` to `pass` and `status` to `stable`.
+`CODEX_HOME` pointed inside the workspace. If run, record the result in `metadata.codex-check`.
 
 ## Open from the trials and review
 

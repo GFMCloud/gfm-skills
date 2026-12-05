@@ -4,7 +4,7 @@ description: Plans, builds and reviews slide decks, with a slide-by-slide plan u
 metadata:
   status: draft
   brand: "true"
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Decks

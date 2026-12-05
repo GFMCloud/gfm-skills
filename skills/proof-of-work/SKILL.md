@@ -3,7 +3,7 @@ name: proof-of-work
 description: Use when asked to confirm, verify or check that something worked or is done (an import, data job, fix, deploy or install), above all before someone tells others it worked. Runs the check where a failure would show; reports what was and was not checked. Lints hand-overs. Not for code review.
 metadata:
   status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Proof of work

@@ -3,8 +3,8 @@ name: data-matching
 description: Use when asked to match or dedupe records whose names or IDs don't line up exactly (two customer lists, invoices against a supplier list, people listed twice under different spellings). Writes a reusable mapping file and lists every leftover. Not for clean-key joins, charts or spreadsheet edits.
 compatibility: The script needs Python 3.9 or later, standard library only. Reads CSV, TSV and XLSX.
 metadata:
-  status: draft
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  status: stable
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Data matching

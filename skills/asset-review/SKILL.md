@@ -2,9 +2,9 @@
 name: asset-review
 description: Reviews a sales or customer-facing asset (sell sheet, one-pager, case study, cold email, talk track, deck or page copy) as its buyer and a sales leader would, and rewrites the weak lines. Use for "is this field-ready?" or "will this land?". Not for layout, AI-sounding text or panels.
 metadata:
-  status: draft
+  status: stable
   brand: "true"
-  codex-check: "pending: not yet tried in Codex; must pass before stable"
+  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Asset review
