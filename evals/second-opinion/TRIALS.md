@@ -20,3 +20,14 @@ reviewer route Codex takes), one "should" trigger and one near-miss. If run, rec
 interviewing the user." and the body names the grill skill. Rerun on Sonnet with grill installed:
 `triggers.yaml` 3 of 3 should loaded second-opinion, 3 of 3 near-misses loaded nothing; grill's 4
 should-prompts all loaded grill, none loaded second-opinion.
+
+**2026-12-05, "advisor" added to the description.** Users ask for an "advisor review" more often
+than a "second opinion". Probe on Sonnet, one fresh subagent per listing, each shown only the names
+and descriptions of this library plus a private pack, asked which skill it would load for 8
+prompts (the two new should-prompts, one more advisor request, one old should, the two new
+near-misses, a skill-pack "advisor review" request and the code-review near-miss). Old and new
+description gave the same answers: 4 of 4 should loaded second-opinion, the model question went to
+model-choice, the financial advisor to none, the skill-pack request to the pack's own skill, code
+review to none. So the listing probe shows no routing gain; the change stands for the wording the
+user really uses. Not measured: whether a full session answers an advisor request with an ad-hoc
+subagent instead of loading any skill, which is the miss the usage logs suggested.
