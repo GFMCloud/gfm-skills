@@ -13,8 +13,9 @@ needs. `<skill>` below means this skill's own folder (where this file is); runni
 reading its files is part of using it.
 
 **Two hard rules.** No commit until `secret_scan.py` passes on what git would add (step 5).
-No GitHub repo and no push until the user has said yes to the exact `owner/name` and visibility
-(step 6). A request like "put it on GitHub" is not that yes.
+A private repo under the user's own account, and pushing its branches, need no extra yes once
+they asked for the project on GitHub. A public repo, a repo under another owner, or making one
+public needs a yes to the exact `owner/name` and visibility (step 6).
 
 **Scan before you read.** In a folder that already has files, run the scan (step 4) before you
 open any of them, apart from the conventions file (step 1). Until then, look only at names and
@@ -159,7 +160,7 @@ Name any generated files and what generates them.}}
 {{Only if you guessed; otherwise delete this section.}}
 ```
 
-## 6. GitHub, only on a yes to the exact name
+## 6. GitHub: private goes ahead, public waits for a yes
 
 Skip this unless the user wants the repo on GitHub.
 
