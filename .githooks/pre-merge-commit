@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs before git merge makes a merge commit (pre-commit doesn't run then): the secret scan only.
+command -v gitleaks >/dev/null || { echo "pre-merge-commit: gitleaks is required for the secret scan (brew install gitleaks)"; exit 1; }
+export GIT_CONFIG_PARAMETERS="${GIT_CONFIG_PARAMETERS:+$GIT_CONFIG_PARAMETERS }'color.ui'='never' 'color.diff'='never'"
+exec gitleaks git --pre-commit --staged --redact --no-banner
