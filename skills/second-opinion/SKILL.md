@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: Gets independent second opinions (advisor reviews) on a decision, plan or draft from reviewers who never saw the conversation, and shows where they disagree. Use for go/no-go calls, tradeoffs, "am I anchored?", or checking work no test can check. Not for code review, facts or interviewing the user.
+description: Gets independent second opinions (advisor or Fable reviews) on a decision, plan, draft or finished work from reviewers who never saw the conversation, and shows where they disagree. Use for "review it before I start", go/no-go calls, tradeoffs or "am I anchored?". Not for code review or facts.
 metadata:
   status: draft
   codex-check: "not run; optional since 2026-12-05 (house rule 8)"

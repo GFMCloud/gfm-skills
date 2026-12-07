@@ -1,6 +1,6 @@
 ---
 name: research
-description: Use when asked to research or look something up, or whether a claim, plan or research finding is still true today. Checks dated primary sources, tests behaviour claims safely and cites every source. Not for one shared link, whether a doc matches its own project, or opinions.
+description: Use when asked to research or look something up, or whether a claim, price, plan benefit or finding is still true today. Checks dated primary sources, tests behaviour claims safely and cites every source. Not for one shared link, whether a doc matches its own project, or opinions.
 compatibility: Needs a web search or page fetch tool for most questions; without one it says so and reports what it could not check.
 metadata:
   status: draft

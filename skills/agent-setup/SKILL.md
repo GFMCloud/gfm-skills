@@ -1,6 +1,6 @@
 ---
 name: agent-setup
-description: Use when asked to make or tighten a skill or its description, add or trim rules in AGENTS.md or CLAUDE.md, allow or block a command, cut permission prompts, add a guard hook, or check which skills overlap, in Claude Code or Codex. Tests first. Not for others' packs, retros, new repos or schedules.
+description: Use when asked to make, tighten or test a skill or its description, A/B skills against a baseline, add or trim AGENTS.md or CLAUDE.md rules, allow or block a command, cut permission prompts, add a guard hook, or check which skills overlap. Tests first. Not for others' packs, retros or schedules.
 metadata:
   status: draft
   codex-check: "not run; optional since 2026-12-05 (house rule 8)"
