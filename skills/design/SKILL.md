@@ -1,6 +1,6 @@
 ---
 name: design
-description: Designs, redesigns or critiques web pages, app screens and forms in the user's brand, and builds diagram-first briefs (report, review, decision, "what you need from me") as HTML pages. Use for UI design, "what's wrong with this page?" or a page to read. Not for decks, system maps or charts.
+description: Designs, redesigns or critiques web pages, app screens and forms in the user's brand, and builds diagram-first report, review and decision pages. Use for UI design, "what's wrong with this page?" or a page to read. Not for decks, system maps or charts.
 metadata:
   status: draft
   brand: "true"
