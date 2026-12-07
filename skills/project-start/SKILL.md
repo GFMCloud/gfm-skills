@@ -123,10 +123,13 @@ overwrite a file that is already there (an existing README stays; offer to fill 
    test with the standard library if the user hasn't chosen one. Pin the toolchain only when
    asked (`references/toolchain.md`). CI only when asked: one workflow that runs the check from
    `AGENTS.md`.
-7. Secret hook (default yes): copy `<skill>/assets/pre-commit` to `.githooks/pre-commit`
-   (executable) and `<skill>/scripts/secret_scan.py` to `tools/secret_scan.py`, then
-   `git config core.hooksPath .githooks`. The README says to run that `git config` line after every
-   clone. Never write this skill's own path into the project.
+7. Secret hook (default yes): copy `<skill>/assets/pre-commit` to `.githooks/pre-commit` and to
+   `.githooks/pre-merge-commit` (git merge doesn't run pre-commit), `<skill>/scripts/secret_scan.py`
+   to `tools/secret_scan.py` and `<skill>/assets/install-hooks.sh` to `tools/install-hooks.sh`, then
+   run `sh tools/install-hooks.sh`. It points git at `.githooks`, or, where a machine-wide secret
+   scan owns the global hooks folder, opts the repo into it (`agents.repoHooks`) instead of
+   switching that scan off. The README says to run it after every clone. Never write this skill's
+   own path into the project.
 8. No template text left: `grep -rn '{{' . --exclude-dir=.git` must print nothing.
 9. The gate: `python3 <skill>/scripts/secret_scan.py --git .` must end `RESULT: PASS`. Then
    `git add -A`, read `git status --short` line by line (anything unexpected: stop and ask), and
@@ -182,7 +185,7 @@ Skip this unless the user wants the repo on GitHub.
 ## 7. Prove it and reply
 
 Run and show: `git log --oneline`, `git status --short` (should be empty),
-`git check-ignore -v` for each secret file kept out, `git config core.hooksPath`, and
+`git check-ignore -v` for each secret file kept out, `sh tools/install-hooks.sh` (says which hooks are on), and
 `python3 tools/secret_scan.py --selftest` (all checks behave). After a push, `gh repo view
 <owner>/<name> --json visibility,url`.
 

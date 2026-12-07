@@ -15,7 +15,7 @@ own uses the same keys; any key it leaves out falls back to these.
 - **licence:** MIT for a public repo. No licence file for a private or local one (all rights
   reserved by default); say so in the reply.
 - **branch:** `main`.
-- **secret hook:** yes (`.githooks/pre-commit` plus `tools/secret_scan.py`).
+- **secret hook:** yes (`.githooks/pre-commit` and `pre-merge-commit`, `tools/secret_scan.py`, `tools/install-hooks.sh`).
 - **instructions file:** `AGENTS.md`, with a one-line `CLAUDE.md` containing `@AGENTS.md`.
 - **first commit message:** `Start <name>: <one line on what it is>`.
 - **extra ignore lines:** none.

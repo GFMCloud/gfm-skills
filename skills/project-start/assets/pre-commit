@@ -1,10 +1,13 @@
 #!/bin/sh
-# Blocks a commit that adds a secret. Turned on per clone with: git config core.hooksPath .githooks
+# Blocks a commit that adds a secret. Also installed as .githooks/pre-merge-commit, since git merge
+# doesn't run pre-commit. Turned on per clone with: sh tools/install-hooks.sh
 # Uses gitleaks when it is installed and the project's own tools/secret_scan.py when Python is.
 # With neither, it refuses the commit rather than letting it through unscanned.
 ran=0
 if command -v gitleaks >/dev/null 2>&1; then
-  gitleaks git --pre-commit --staged --redact --no-banner --verbose || exit 1
+  # Colour settings make gitleaks read an empty diff and pass; command-line config wins over them.
+  GIT_CONFIG_PARAMETERS="${GIT_CONFIG_PARAMETERS:+$GIT_CONFIG_PARAMETERS }'color.ui'='never' 'color.diff'='never'" \
+    gitleaks git --pre-commit --staged --redact --no-banner --verbose || exit 1
   ran=1
 fi
 py=$(command -v python3 || command -v python)

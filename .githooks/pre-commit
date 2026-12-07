@@ -7,8 +7,7 @@ export GFM_SKILLS_DENY_FILE="${GFM_SKILLS_DENY_FILE:-$HOME/.config/gfm-skills/de
 command -v uv >/dev/null || { echo "pre-commit: uv is required (https://docs.astral.sh/uv/)"; exit 1; }
 uv run -q "$root/tests/run_fixtures.py" > /dev/null || { echo "pre-commit: fixtures failed; run uv run tests/run_fixtures.py"; exit 1; }
 uv run -q "$root/tools/check_skills.py"
-if command -v gitleaks >/dev/null; then
-  gitleaks protect --staged --redact --no-banner
-else
-  echo "pre-commit: gitleaks not installed; secret scan skipped (CI still runs it)"
-fi
+command -v gitleaks >/dev/null || { echo "pre-commit: gitleaks is required for the secret scan (brew install gitleaks)"; exit 1; }
+# Colour settings make gitleaks read an empty diff and pass; command-line config wins over them.
+export GIT_CONFIG_PARAMETERS="${GIT_CONFIG_PARAMETERS:+$GIT_CONFIG_PARAMETERS }'color.ui'='never' 'color.diff'='never'"
+gitleaks git --pre-commit --staged --redact --no-banner
