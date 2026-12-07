@@ -1,6 +1,6 @@
 ---
 name: long-project
-description: Sets up, resumes and finishes multi-session work (phased projects, sweeps, experiments, rechecks, decision maps) in files any session can pick up. Proves access first. Use for work spanning sessions, "map out the decisions" over weeks, or to carry on a STATE.md folder. Not for one-sitting tasks.
+description: Sets up, resumes and finishes multi-session work (phased projects, sweeps, experiments, rechecks, month-long retros, decision maps) in files any session can pick up. Proves access first. Use for "set up a project to...", work spanning sessions, or a STATE.md folder. Not for one-sitting tasks.
 metadata:
   status: draft
   codex-check: "not run; optional since 2026-12-05 (house rule 8)"
