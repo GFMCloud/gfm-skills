@@ -23,11 +23,11 @@ price band.
 | fast | Mechanical, well-defined, high-volume work; narrow subagent slices | Haiku 5.5, alias `haiku` | GPT-6 Luna, `gpt-6-luna` |
 | everyday | Well-specified coding, drafting, analysis; most subagents | Sonnet 5.5, alias `sonnet` | GPT-6.1 Sol, `gpt-6.1-sol`, at low or medium effort; GPT-6.1 Terra, `gpt-6.1-terra`, for writing and visual work |
 | strong | Unclear requirements, design across parts, high stakes, long agentic coding | Opus 5.5, alias `opus` | GPT-6.1 Sol at high or xhigh effort |
-| top | The hardest reasoning and multi-hour unattended runs, after the strong tier at high effort fell short | Fable 5.1, alias `fable` | Astra, `gpt-6-astra` |
+| top | The hardest reasoning and multi-hour unattended runs, after the strong tier at high effort fell short | Fable 5.2, alias `fable` | Astra, `gpt-6-astra` |
 
 Vendor starting points:
 
-- Anthropic: "start with Claude Opus 5.5 for most workloads", moving to Fable 5.1 when evals at
+- Anthropic: "start with Claude Opus 5.5 for most workloads", moving to Fable 5.2 when evals at
   `xhigh` or `max` effort still fall short; "Tuning effort is often a better lever than switching
   models." Haiku 5.5 is named for classification, extraction, routing and subagent tasks.
 - OpenAI (Codex): if no model is set, the client uses a recommended default. Sol is "a lower-cost
@@ -41,7 +41,7 @@ usage differently):
 
 | Claude | Price | Note | OpenAI | Price |
 | :--- | :--- | :--- | :--- | :--- |
-| Fable 5.1 | 10 / 50 USD | cache reads 0.025x input | Astra | 10 / 50 USD |
+| Fable 5.2 | 8 / 40 USD (2026-12-09) | cache reads 0.025x input | Astra | 10 / 50 USD |
 | Opus 5.5 | 4 / 20 USD | cache reads 0.05x input | 6.1 Sol | 2 / 10 USD |
 | Sonnet 5.5 | 2 / 10 USD | cache reads 0.05x input | 6.1 Terra | 1 / 5 USD |
 | Haiku 5.5 | 0.10 / 0.50 USD | 0.50 / 2.50 over 100K-token prompts | 6 Luna | 0.10 / 0.50 USD |
@@ -51,10 +51,10 @@ All four Claude models and all four OpenAI models listed have a context window o
 ## Claude Code
 
 Effort levels: `low`, `medium`, `high`, `xhigh`, `max` on the 5.x models. Claude Code's default is
-`medium` on Opus 5.5, Sonnet 5.5 and Haiku 5.5, and `high` on Fable 5.1. (The API's own default for
+`medium` on Opus 5.5, Sonnet 5.5 and Haiku 5.5, and `high` on Fable 5.2. (The API's own default for
 Sonnet 5.5 is `high`; the two pages differ because Claude Code sets its own.) Anthropic's starting
 advice: Sonnet 5.5 at `medium` for well-specified agentic coding, `high` for harder or longer work;
-Haiku 5.5 at `medium`; Fable 5.1 at `high`. `xhigh` is for long agentic runs (over 30 minutes).
+Haiku 5.5 at `medium`; Fable 5.2 at `high`. `xhigh` is for long agentic runs (over 30 minutes).
 
 | To set | How |
 | :--- | :--- |
