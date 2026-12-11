@@ -51,8 +51,8 @@ project can keep a rulings folder.
    and the project's instructions say to stop on a `TBD` that the next step needs.
 2. **Make a new folder named after the project** (unless the user names one), beside the thing
    being changed, not inside it, so the record survives the work. Every shape has:
-   - `AGENTS.md`, whose first line is: "Start of every session: if a skill named `long-project` is
-     available, load it before reading on." Its second line: "Before any work, run
+   - `AGENTS.md`, whose first line is: "Start of every session: if a skill named
+     `long-project` (or `gfm-skills:long-project`) is available, load it before reading on." Its second line: "Before any work, run
      `python3 tools/preflight.py preflight.json` from this folder. Only exit 0 lets work start. On
      exit 1 report every BLOCKERS line with its fix; on any other exit report the output. On any
      non-zero exit, paste the report under Evidence in `STATE.md` and change nothing else until the

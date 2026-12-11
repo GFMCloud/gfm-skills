@@ -334,6 +334,35 @@ def scan_repo(root, rep, require_deny, extra_text):
         rep.fail(9, t, "a local/ file is tracked by git; it must never be committed")
 
 
+def check_skill_refs(root, folders, rep):
+    """Rule 13: under the plugin a library skill is /gfm-skills:<name>, so a bare /<name> invocation
+    breaks, and a "skill named `<name>`" line must also give the plugin name."""
+    names = sorted((os.path.basename(f) for f in folders), key=len, reverse=True)
+    if not names:
+        return
+    alt = "|".join(map(re.escape, names))
+    slash = re.compile(r"(?<![\w./~:@-])/(" + alt + r")(?![\w/:-]|\.\w)")
+    named = re.compile(r"(?i)\bskill named\s+`?(" + alt + r")\b`?")
+    for folder in folders:
+        paths = [os.path.join(folder, "SKILL.md")]
+        refs = os.path.join(folder, "references")
+        if os.path.isdir(refs):
+            paths += sorted(os.path.join(refs, f) for f in os.listdir(refs) if f.endswith(".md"))
+        for p in paths:
+            if not os.path.isfile(p):
+                continue
+            with open(p, encoding="utf-8") as f:
+                text = f.read()
+            rel = os.path.relpath(p, root)
+            for n, line in enumerate(text.splitlines(), 1):
+                for m in slash.finditer(line):
+                    rep.fail(13, f"{rel}:{n}", f"bare /{m.group(1)}; under the plugin it is /gfm-skills:{m.group(1)}")
+            for m in named.finditer(text):  # across line breaks; the plugin name must follow within 80 characters
+                if f"gfm-skills:{m.group(1)}" not in text[m.start():m.end() + 80]:
+                    n = text.count("\n", 0, m.start()) + 1
+                    rep.fail(13, f"{rel}:{n}", f"names the {m.group(1)} skill without its plugin name gfm-skills:{m.group(1)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -353,6 +382,7 @@ def main():
         check_skill(root, folder, rep, reserved, seen)
     if not folders:
         rep.fail(10, "skills/", "no skills found; an empty run must not pass")
+    check_skill_refs(root, folders, rep)
     scan_repo(root, rep, args.require_deny, args.extra_text)
     print(f"{len(folders)} skills checked: {rep.fails} fail, {rep.warns} warn")
     sys.exit(1 if rep.fails else 0)

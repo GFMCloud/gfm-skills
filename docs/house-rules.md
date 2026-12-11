@@ -18,6 +18,7 @@ the checker's output.
 | 10 | Every check has a test fixture that makes it fail; finding zero skills fails | Fail |
 | 11 | No dates, prices or model names in a skill body unless they are dated and linked | Warn |
 | 12 | Brand-aware skills follow the brand convention below | Fail |
+| 13 | A skill that points to another library skill works under the plugin name: no bare `/<name>` invocation (it is `/gfm-skills:<name>`), and "a skill named `<name>`" also gives `gfm-skills:<name>` | Fail |
 
 ## Metadata
 
