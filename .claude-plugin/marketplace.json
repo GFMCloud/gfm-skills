@@ -1,0 +1,13 @@
+{
+  "name": "gfm-skills",
+  "owner": {
+    "name": "GFMCloud"
+  },
+  "plugins": [
+    {
+      "name": "gfm-skills",
+      "source": "./",
+      "description": "Graham's skill library for Claude: design, research, planning, handoffs, long projects and more."
+    }
+  ]
+}

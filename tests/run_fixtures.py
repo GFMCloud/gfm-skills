@@ -138,6 +138,15 @@ CASES = {
                                               "THIRD_PARTY_NOTICES.md": NOTICE.replace(" at abc1234", "")}, ["FAIL R9"]),
     "R10 no skills": case({"README.md": "empty\n"}, ["FAIL R10"]),
     "R11 date in body": case({**G, S: skill_md(body="Since 2026-10-25 use the new API.\n")}, ["WARN R11"]),
+    "R13 bare slash invocation": case({**G, S: skill_md(body="Then run `/status-update` again.\n")}, ["FAIL R13"]),
+    "R13 bare skill name": case({**G, S: skill_md(body="If a skill named `status-update` is available, load it.\n")}, ["FAIL R13"]),
+    "R13 bare skill name across a line break": case({**G, S: skill_md(body="If a skill named\n`status-update` is available, load it.\n")}, ["FAIL R13"]),
+    "R13 bare name in a reference file": case({**G, "skills/status-update/references/more.md": "Run /status-update.\n"}, ["FAIL R13"]),
+    "R13 plugin name is accepted": case({**G, S: skill_md(body="If a skill named `status-update` (or `gfm-skills:status-update`) "
+                                                              "is available, run /gfm-skills:status-update.\n")}, ["PASS", "!R13"]),
+    "R13 paths and links are not invocations": case({**G, S: skill_md(body="See skills/status-update/ and "
+                                                                         "https://example.org/status-update or ~/status-update.\n")},
+                                                    ["PASS", "!R13"]),
     "R12 brand files missing": case(without(brand_files(), "references/tokens.json"), ["FAIL R12"]),
     "R12 brand script edited": case({**brand_files(), "skills/brand-probe/scripts/find-brand.sh": FIND_BRAND + "# edited\n"}, ["FAIL R12"]),
     "R12 tokens without primary": case({**brand_files(), "skills/brand-probe/references/tokens.json": '{ "accent": "#000" }\n'}, ["FAIL R12"]),

@@ -1,7 +1,8 @@
 # gfm-skills: rules for agents working in this repo
 
-This is a **public** skill library for Claude Code and Codex. Anything committed here is visible to
-everyone, including in branches and pull requests.
+This is a **private** skill library for Claude (chat, Cowork and Claude Code) and Codex. Keep it as
+clean as a public repo anyway: every branch, pull request and installed copy carries its text, and
+the house rules below still apply in full.
 
 ## Before every commit
 
@@ -28,11 +29,31 @@ pack, run `intake`; for an idea, follow agent-setup's "Before writing" check. If
 produces the same kind of output, fold the new job into it or improve its description instead of
 adding a competitor. A new skill merges as `draft`; house rule 8 decides when it is `stable`.
 
+Refer to another library skill by its plugin name, `gfm-skills:<name>` (house rule 13): a bare
+`/<name>` stops working once skills load through the plugin.
+
+## How skills load
+
+- **Claude:** this repo is a plugin marketplace (`.claude-plugin/marketplace.json`) with one plugin,
+  `gfm-skills`, whose `source` is the repo root. claude.ai syncs it to chat, Cowork and Claude Code,
+  where each skill is `/gfm-skills:<name>`. The plugin has no `version`, so every commit on `main`
+  is a new version.
+- **Never add a root `commands/`, `agents/`, `hooks/`, `bin/`, `monitors/`, `output-styles/`,
+  `themes/`, `workflows/`, `.mcp.json` or `.lsp.json`.** With the plugin at the repo root, any of
+  them would load or run in every Claude Code session.
+- **Codex:** `sh install.sh --codex` links the skills into `~/.agents/skills`.
+- **`factory/*` branches** come from the knowledge factory's GitHub App, which can push only those
+  and can't merge (rulesets A and B in `docs/rulesets/`). Review their PRs like any other; the
+  "what changes" section is written by a script from the diff, and model text is in code spans.
+
 ## After merging to main
 
-Run `sh install.sh` and then `sh install.sh --check` from the main checkout (with the same
-`--claude` or `--codex` flag if you install for one agent only). The check fails when a
-folder under `skills/` has no link in the agents' skill folders, so a new skill can't sit merged
-but unloadable. If the skills are also uploaded to claude.ai, run
+Claude picks up a merge through the marketplace sync; there is no step for it. For Codex, run
+`sh install.sh --codex` and then `sh install.sh --check --codex` from the main checkout.
+
+Until Graham confirms the marketplace sync test, the old Claude route also stays: run `sh install.sh`
+and `sh install.sh --check`, and if the skills are also uploaded to claude.ai, run
 `python3 tools/check_uploads.py <synced plugins folder>` (usually
-`~/.claude/plugins/synced/<account id>/`) and re-upload any skill it lists as DRIFT.
+`~/.claude/plugins/synced/<account id>/`) and re-upload any skill it lists as DRIFT. Once the sync
+test passes, the uploaded copies and the Claude links from `install.sh` go, so each skill is listed
+once, and this paragraph goes with them.
