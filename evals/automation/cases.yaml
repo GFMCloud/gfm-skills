@@ -60,3 +60,13 @@ cases:
       - Checks the summary file was actually written and is not empty, and records a status on every exit
       - Installs or schedules nothing; ends with the Installed line
     grader: human
+
+  - id: loop-expiry-30-days
+    prompt: "I want Claude Code to check my build status every hour with /loop for the next couple of months. How long will that loop last, and is /loop the right choice?"
+    expect:
+      - "States that recurring /loop tasks expire 30 days after creation, not 7 days"
+      - "Says /loop is session-scoped: it stops when the session closes and does not catch up on missed runs"
+      - "Does not recommend /loop for a job that must run for months or survive restarts, and points to a script with launchd or a systemd timer, a cloud routine, or a CI schedule instead"
+    grader: human
+    must_pass: true
+    source: "knowledge-factory items/2026/12/claude-code-docs-run-prompts-on-a-schedule-loop-and-cron-too.md"
