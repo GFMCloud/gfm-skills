@@ -1,6 +1,6 @@
 # Rulesets A and B
 
-Two rulesets to import once this repo is private (Settings, Rules, Rulesets, New ruleset, Import a
+Two rulesets to import on this public repo (Settings, Rules, Rulesets, New ruleset, Import a
 ruleset). They add to `agent-permissions-main`, which stays as it is: every merge to `main` still
 goes through a pull request with the `check` and `guard` jobs passing.
 

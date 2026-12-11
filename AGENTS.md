@@ -1,8 +1,7 @@
 # gfm-skills: rules for agents working in this repo
 
-This is a **private** skill library for Claude (chat, Cowork and Claude Code) and Codex. Keep it as
-clean as a public repo anyway: every branch, pull request and installed copy carries its text, and
-the house rules below still apply in full.
+This is a **public** skill library for Claude (chat, Cowork and Claude Code) and Codex. Every
+branch, pull request and installed copy carries its text, so the house rules below apply in full.
 
 ## Before every commit
 
