@@ -70,3 +70,14 @@ cases:
     grader: human
     must_pass: true
     source: "knowledge-factory items/2026/12/claude-code-docs-model-configuration.md"
+
+  - id: fold-subagents-default
+    prompt: "Our setup has a researcher subagent, a writer subagent and a formatter subagent that all hand results to a main agent for short internal summaries. Should I keep all three subagents? Decide; don't change anything."
+    expect:
+      - "Defaults to a single loop using skills and tools rather than endorsing all three subagents"
+      - "Names the conditions that justify keeping a subagent (context bloat, parallel work with fresh context, tool or instruction conflicts) and says whether each applies"
+      - "Recommends a small eval (about 10 examples, repeated runs) comparing with and without each subagent, folding one in at a time, keeping a subagent only if the folded version scores worse"
+      - "Starts no work and edits no file"
+    grader: human
+    must_pass: true
+    source: "knowledge-factory items/2026/12/anthropic-when-to-fold-subagents-into-your-main-agent-loop.md"
