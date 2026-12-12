@@ -8,8 +8,8 @@
 | Light | Python 3, FFmpeg, ffprobe, Playwright with Chromium | `ffmpeg -version`, `ffprobe -version`, `python3 -c "import playwright"` or `uv run --offline --with playwright python -c "import playwright"` |
 
 If anything is missing, name it and ask. Never install a package, a browser or a tool without a yes.
-Never turn off a sandbox to make a browser start; `render_light.py` already retries Chromium with
-`--single-process --no-zygote`, which works inside one.
+Never turn off a sandbox to make a browser start; `render_light.py` already starts Chromium with
+`--single-process --no-zygote` inside one.
 
 ## Render
 

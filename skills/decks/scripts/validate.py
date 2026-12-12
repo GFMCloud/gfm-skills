@@ -15,6 +15,7 @@ overflows it. If screenshots were asked for and not written, that is a FAIL, nev
 
 Standard library only (playwright only for --shots). Exit code 1 on any FAIL.
 """
+import os
 import pathlib
 import re
 import sys
@@ -86,19 +87,34 @@ def slides(raw):
 
 
 # Some agent sandboxes (on macOS among others) stop Chromium's helper processes from starting.
-# Running it as one process avoids that, so try the normal launch first and then that.
+# Running it as one process avoids that. Inside a known sandbox use that first: there a normal
+# launch crashes Chromium, and macOS shows a crash report each time.
 SAFE_ARGS = ["--single-process", "--no-zygote"]
+SANDBOXED = bool(os.environ.get("SANDBOX_RUNTIME") or os.environ.get("CODEX_SANDBOX"))
 
 
 def launch(pw):
+    first_args, then_args = (SAFE_ARGS, []) if SANDBOXED else ([], SAFE_ARGS)
     try:
-        return pw.chromium.launch()
+        return pw.chromium.launch(args=first_args)
     except Exception as first:
         if "Executable doesn't exist" in str(first):
             raise RuntimeError("playwright's Chromium is missing or doesn't match this playwright version; "
                                "install it with: python3 -m playwright install chromium "
                                "(use the same Python that runs this script)") from None
-        return pw.chromium.launch(args=SAFE_ARGS)
+        return pw.chromium.launch(args=then_args)
+
+
+def close(browser):
+    """Close the pages, then the browser: as one process, Chromium often crashes if a page is still open."""
+    try:
+        for context in browser.contexts:
+            for page in context.pages:
+                page.wait_for_selector("html", state="attached", timeout=3000)  # page.close() hangs on a stuck page
+                page.close()
+        browser.close()
+    except Exception:
+        pass  # stuck or already gone; playwright stops the browser when it exits
 
 
 def shots(path, count):
@@ -113,20 +129,22 @@ def shots(path, count):
     try:
         with sync_playwright() as pw:
             b = launch(pw)
-            page = b.new_page(viewport={"width": 1600, "height": 900})
-            page.goto(p.resolve().as_uri())
-            page.wait_for_timeout(300)
-            for i in range(count):
-                page.evaluate(f"go({i})")
-                page.wait_for_timeout(150)
-                over = page.evaluate("""() => { const s = document.querySelector('.slide.active');
-                    return s.scrollHeight > s.clientHeight + 2 || s.scrollWidth > s.clientWidth + 2; }""")
-                if over:
-                    problems.append(f"slide {i + 1}: content overflows the slide; cut text or split it")
-                png = p.with_name(f"{p.stem}-{i + 1:02d}.png")
-                page.screenshot(path=str(png))
-                written.append(png)
-            b.close()
+            try:
+                page = b.new_page(viewport={"width": 1600, "height": 900})
+                page.goto(p.resolve().as_uri())
+                page.wait_for_timeout(300)
+                for i in range(count):
+                    page.evaluate(f"go({i})")
+                    page.wait_for_timeout(150)
+                    over = page.evaluate("""() => { const s = document.querySelector('.slide.active');
+                        return s.scrollHeight > s.clientHeight + 2 || s.scrollWidth > s.clientWidth + 2; }""")
+                    if over:
+                        problems.append(f"slide {i + 1}: content overflows the slide; cut text or split it")
+                    png = p.with_name(f"{p.stem}-{i + 1:02d}.png")
+                    page.screenshot(path=str(png))
+                    written.append(png)
+            finally:
+                close(b)
     except Exception as e:
         return [f"--shots asked for but the capture failed: {type(e).__name__}: {str(e).splitlines()[0] if str(e) else ''}"]
     if len(written) != count or any(w.stat().st_size == 0 for w in written):

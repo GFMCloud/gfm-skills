@@ -34,6 +34,7 @@ Standard library only (playwright only for --shots).
 import datetime
 import hashlib
 import html.parser
+import os
 import pathlib
 import re
 import sys
@@ -190,6 +191,33 @@ def placeholder(text):
     return m.group(0) if m else None
 
 
+# Some agent sandboxes (on macOS among others) stop Chromium's helper processes from starting.
+# Running it as one process avoids that. Inside a known sandbox use that first: there a normal
+# launch crashes Chromium, and macOS shows a crash report each time.
+SAFE_ARGS = ["--single-process", "--no-zygote"]
+SANDBOXED = bool(os.environ.get("SANDBOX_RUNTIME") or os.environ.get("CODEX_SANDBOX"))
+
+
+def launch(pw):
+    first_args, then_args = (SAFE_ARGS, []) if SANDBOXED else ([], SAFE_ARGS)
+    try:
+        return pw.chromium.launch(args=first_args)
+    except Exception:
+        return pw.chromium.launch(args=then_args)
+
+
+def close(browser):
+    """Close the pages, then the browser: as one process, Chromium often crashes if a page is still open."""
+    try:
+        for context in browser.contexts:
+            for page in context.pages:
+                page.wait_for_selector("html", state="attached", timeout=3000)  # page.close() hangs on a stuck page
+                page.close()
+        browser.close()
+    except Exception:
+        pass  # stuck or already gone; playwright stops the browser when it exits
+
+
 def shots(pages, out):
     """Phone and dark-mode screenshots with playwright. Returns (fails, notes)."""
     try:
@@ -200,27 +228,25 @@ def shots(pages, out):
     fails, notes = [], []
     try:
         with sync_playwright() as pw:
+            browser = launch(pw)
             try:
-                browser = pw.chromium.launch()
-            except Exception:
-                # Some agent sandboxes stop Chromium's helper processes; this mode starts inside them.
-                browser = pw.chromium.launch(args=["--single-process", "--no-zygote"])
-            page = browser.new_page()
-            for url in pages[:5]:
-                slug = re.sub(r"[^a-z0-9]+", "-", urllib.parse.urlsplit(url).path.lower()).strip("-") or "home"
-                for width, height in ((375, 812), (1280, 900)):
-                    for scheme in ("light", "dark"):
-                        page.set_viewport_size({"width": width, "height": height})
-                        page.emulate_media(color_scheme=scheme)
-                        page.goto(url, wait_until="load", timeout=TIMEOUT * 1000)
-                        name = f"{slug}-{width}-{scheme}.png"
-                        page.screenshot(path=str(out / name), full_page=True)
-                        if width == 375 and scheme == "light":
-                            sw = page.evaluate("document.documentElement.scrollWidth")
-                            if sw > width + 1:
-                                fails.append(f"FAIL  {url}: scrolls sideways at 375px (content is {sw}px wide)")
-                notes.append(f"shots {url}: {out}/{slug}-*.png (look at them; dark is prefers-color-scheme only)")
-            browser.close()
+                page = browser.new_page()
+                for url in pages[:5]:
+                    slug = re.sub(r"[^a-z0-9]+", "-", urllib.parse.urlsplit(url).path.lower()).strip("-") or "home"
+                    for width, height in ((375, 812), (1280, 900)):
+                        for scheme in ("light", "dark"):
+                            page.set_viewport_size({"width": width, "height": height})
+                            page.emulate_media(color_scheme=scheme)
+                            page.goto(url, wait_until="load", timeout=TIMEOUT * 1000)
+                            name = f"{slug}-{width}-{scheme}.png"
+                            page.screenshot(path=str(out / name), full_page=True)
+                            if width == 375 and scheme == "light":
+                                sw = page.evaluate("document.documentElement.scrollWidth")
+                                if sw > width + 1:
+                                    fails.append(f"FAIL  {url}: scrolls sideways at 375px (content is {sw}px wide)")
+                    notes.append(f"shots {url}: {out}/{slug}-*.png (look at them; dark is prefers-color-scheme only)")
+            finally:
+                close(browser)
     except Exception as e:
         return [], [f"NOT RUN  screenshots: {type(e).__name__}: {str(e).splitlines()[0]}"
                     " (if the browser is missing: python3 -m playwright install chromium; ask first)"]

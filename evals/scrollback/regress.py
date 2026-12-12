@@ -16,6 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.join(HERE, "..", "..", "skills", "scrollback")
 CHECK = os.path.join(SKILL, "scripts", "check_scrollback.py")
 NEW = os.path.join(SKILL, "scripts", "new_page.py")
+sys.path.insert(0, os.path.dirname(CHECK))
+import check_scrollback as checker  # for its launch() and close()
 GOOD = open(os.path.join(HERE, "regress", "good.html"), encoding="utf-8").read()
 fails = []
 
@@ -192,16 +194,13 @@ try:
             gp = os.path.join(tmp, "print.html")
             open(gp, "w", encoding="utf-8").write(GOOD)
             with sync_playwright() as pw:
-                try:
-                    b = pw.chromium.launch()
-                except Exception:
-                    b = pw.chromium.launch(args=["--single-process", "--no-zygote"])
+                b = checker.launch(pw)
                 pg = b.new_page()
                 pg.goto("file://" + gp)
                 pg.emulate_media(media="print")
                 got = pg.evaluate("""() => { const i = document.querySelector('.bars > i');
                     const cs = getComputedStyle(i); return [cs.printColorAdjust || cs.webkitPrintColorAdjust, cs.backgroundColor]; }""")
-                b.close()
+                checker.close(b)
             check("print media keeps bar backgrounds (print-color-adjust exact, paper accent)",
                   got[0] == "exact" and got[1] == "rgb(22, 96, 200)", str(got))
         except ImportError:

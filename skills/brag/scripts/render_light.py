@@ -177,14 +177,34 @@ def ffmpeg_cmd(comp, cfg, frames_dir, out):
     return cmd
 
 
+# Some agent sandboxes (on macOS among others) stop Chromium's helper processes from starting.
+# Running it as one process avoids that. Inside a known sandbox use that first: there a normal
+# launch crashes Chromium, and macOS shows a crash report each time.
+SAFE_ARGS = ["--single-process", "--no-zygote"]
+SANDBOXED = bool(os.environ.get("SANDBOX_RUNTIME") or os.environ.get("CODEX_SANDBOX"))
+
+
 def launch(p):
+    first_args, then_args = (SAFE_ARGS, []) if SANDBOXED else ([], SAFE_ARGS)
     try:
-        return p.chromium.launch(headless=True)
-    except Exception as first:  # sandboxed machines refuse Chromium's default process model
+        return p.chromium.launch(headless=True, args=first_args)
+    except Exception as first:
         try:
-            return p.chromium.launch(headless=True, args=["--single-process", "--no-zygote"])
+            return p.chromium.launch(headless=True, args=then_args)
         except Exception:
             raise first
+
+
+def close(browser):
+    """Close the pages, then the browser: as one process, Chromium often crashes if a page is still open."""
+    try:
+        for context in browser.contexts:
+            for page in context.pages:
+                page.wait_for_selector("html", state="attached", timeout=3000)  # page.close() hangs on a stuck page
+                page.close()
+        browser.close()
+    except Exception:
+        pass  # stuck or already gone; playwright stops the browser when it exits
 
 
 def capture(comp, cfg, times, pattern):
@@ -208,7 +228,7 @@ def capture(comp, cfg, times, pattern):
         try:
             page.wait_for_function("typeof window.seek === 'function'", timeout=10000)
         except Exception:
-            browser.close()
+            close(browser)
             print("render_light: the page never defined window.seek(t)")
             sys.exit(1)
         page.evaluate("""async () => { await document.fonts.ready;
@@ -217,13 +237,13 @@ def capture(comp, cfg, times, pattern):
             try:
                 page.evaluate("async t => { await window.seek(t); await document.fonts.ready; }", t)
             except Exception as e:
-                browser.close()
+                close(browser)
                 print(f"render_light: window.seek({t:.3f}) failed: {str(e).splitlines()[0][:300]}")
                 sys.exit(1)
             page.screenshot(path=pattern(n, t), type="png")
             if n and n % 60 == 0:
                 print(f"  {n}/{len(times)} frames", flush=True)
-        browser.close()
+        close(browser)
 
 
 def main():

@@ -31,7 +31,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHIPPED_CSS = os.path.join(HERE, "..", "assets", "scrollback.css")
+# Some agent sandboxes (on macOS among others) stop Chromium's helper processes from starting.
+# Running it as one process avoids that. Inside a known sandbox use that first: there a normal
+# launch crashes Chromium, and macOS shows a crash report each time.
 SAFE_ARGS = ["--single-process", "--no-zygote"]
+SANDBOXED = bool(os.environ.get("SANDBOX_RUNTIME") or os.environ.get("CODEX_SANDBOX"))
 # no name resolves, so nothing but the page's own files can load even if a request slips past the route
 NO_DNS = ["--host-resolver-rules=MAP * ~NOTFOUND"]
 
@@ -477,13 +481,26 @@ MEASURE = """() => {
 
 
 def launch(pw):
+    first_args, then_args = (SAFE_ARGS, []) if SANDBOXED else ([], SAFE_ARGS)
     try:
-        return pw.chromium.launch(args=NO_DNS)
+        return pw.chromium.launch(args=first_args + NO_DNS)
     except Exception as first:
         if "Executable doesn't exist" in str(first):
             raise RuntimeError("playwright's Chromium is missing; install it with: python3 -m playwright install chromium "
                                "(the same Python that runs this script)") from None
-        return pw.chromium.launch(args=SAFE_ARGS + NO_DNS)
+        return pw.chromium.launch(args=then_args + NO_DNS)
+
+
+def close(browser):
+    """Close the pages, then the browser: as one process, Chromium often crashes if a page is still open."""
+    try:
+        for context in browser.contexts:
+            for page in context.pages:
+                page.wait_for_selector("html", state="attached", timeout=3000)  # page.close() hangs on a stuck page
+                page.close()
+        browser.close()
+    except Exception:
+        pass  # stuck or already gone; playwright stops the browser when it exits
 
 
 def shots(path, out):
@@ -496,30 +513,32 @@ def shots(path, out):
     try:
         with sync_playwright() as pw:
             b = launch(pw)
-            page = b.new_page()
-            page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(("file:", "data:")) else r.abort())
-            errors = []
-            page.on("pageerror", lambda e: errors.append(str(e).splitlines()[0] if str(e) else "error"))
-            os.makedirs(out, exist_ok=True)
-            stem = os.path.splitext(os.path.basename(path))[0]
-            for label, w, h in (("desktop", 1280, 800), ("phone", 375, 812)):
-                errors.clear()
-                page.set_viewport_size({"width": w, "height": h})
-                page.goto(url)
-                page.wait_for_timeout(300)
-                m = page.evaluate(MEASURE)
-                if m["over"] > 1:
-                    fails.append(f"{label} ({w}px): page scrolls sideways by {m['over']}px; wide content scrolls inside .scroll")
-                if m["empty"]:
-                    fails.append(f"{label}: {m['empty']} meter fill(s) render empty (track and fill need display:block)")
-                if m["flat"]:
-                    fails.append(f"{label}: {m['flat']} multi-line block(s) lost their line breaks (needs white-space:pre)")
-                for e in errors:
-                    fails.append(f"{label}: script error: {e}")
-                shot = os.path.join(out, f"{stem}-{label}.png")
-                page.screenshot(path=shot, full_page=True)
-                written.append(shot)
-            b.close()
+            try:
+                page = b.new_page()
+                page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(("file:", "data:")) else r.abort())
+                errors = []
+                page.on("pageerror", lambda e: errors.append(str(e).splitlines()[0] if str(e) else "error"))
+                os.makedirs(out, exist_ok=True)
+                stem = os.path.splitext(os.path.basename(path))[0]
+                for label, w, h in (("desktop", 1280, 800), ("phone", 375, 812)):
+                    errors.clear()
+                    page.set_viewport_size({"width": w, "height": h})
+                    page.goto(url)
+                    page.wait_for_timeout(300)
+                    m = page.evaluate(MEASURE)
+                    if m["over"] > 1:
+                        fails.append(f"{label} ({w}px): page scrolls sideways by {m['over']}px; wide content scrolls inside .scroll")
+                    if m["empty"]:
+                        fails.append(f"{label}: {m['empty']} meter fill(s) render empty (track and fill need display:block)")
+                    if m["flat"]:
+                        fails.append(f"{label}: {m['flat']} multi-line block(s) lost their line breaks (needs white-space:pre)")
+                    for e in errors:
+                        fails.append(f"{label}: script error: {e}")
+                    shot = os.path.join(out, f"{stem}-{label}.png")
+                    page.screenshot(path=shot, full_page=True)
+                    written.append(shot)
+            finally:
+                close(b)
     except Exception as e:
         return [f"render check did not run: {str(e).splitlines()[0]}"], [], written
     return fails, warns, written

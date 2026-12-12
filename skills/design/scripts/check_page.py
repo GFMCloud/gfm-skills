@@ -38,6 +38,7 @@ about SVG text drawn under 12px.
 Standard library only (playwright only for --shots). Exit code 1 on any FAIL.
 """
 import html.parser
+import os
 import pathlib
 import re
 import sys
@@ -394,8 +395,10 @@ BRIEF_MEASURE = """() => {
 
 
 # Some agent sandboxes (on macOS among others) stop Chromium's helper processes from starting.
-# Running it as one process avoids that, so try the normal launch first and then that.
+# Running it as one process avoids that. Inside a known sandbox use that first: there a normal
+# launch crashes Chromium, and macOS shows a crash report each time.
 SAFE_ARGS = ["--single-process", "--no-zygote"]
+SANDBOXED = bool(os.environ.get("SANDBOX_RUNTIME") or os.environ.get("CODEX_SANDBOX"))
 
 MEASURE = """() => {
   const doc = document.documentElement, vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
@@ -602,14 +605,27 @@ def frame_findings(f, label, screen):
 
 
 def launch(pw):
+    first_args, then_args = (SAFE_ARGS, []) if SANDBOXED else ([], SAFE_ARGS)
     try:
-        return pw.chromium.launch()
+        return pw.chromium.launch(args=first_args)
     except Exception as first:
         if "Executable doesn't exist" in str(first):
             raise RuntimeError("playwright's Chromium is missing or doesn't match this playwright version; "
                                "install it with: python3 -m playwright install chromium "
                                "(use the same Python that runs this script)") from None
-        return pw.chromium.launch(args=SAFE_ARGS)
+        return pw.chromium.launch(args=then_args)
+
+
+def close(browser):
+    """Close the pages, then the browser: as one process, Chromium often crashes if a page is still open."""
+    try:
+        for context in browser.contexts:
+            for page in context.pages:
+                page.wait_for_selector("html", state="attached", timeout=3000)  # page.close() hangs on a stuck page
+                page.close()
+        browser.close()
+    except Exception:
+        pass  # stuck or already gone; playwright stops the browser when it exits
 
 
 def shots(target, out, stem, screen=False, brief=False):
@@ -621,76 +637,78 @@ def shots(target, out, stem, screen=False, brief=False):
     try:
         with sync_playwright() as pw:
             b = launch(pw)
-            # One page, resized: in single-process mode, closing a page can close the browser.
-            page = b.new_page()
-            errors = []
-            page.on("pageerror", lambda e: errors.append(str(e).splitlines()[0] if str(e) else "error"))
-            for label, w, h in (("desktop", 1280, 800), ("phone", 390, 844)):
-                errors.clear()
-                page.set_viewport_size({"width": w, "height": h})
-                page.goto(target)
-                page.wait_for_timeout(400)
-                # Scroll through once so reveal-on-scroll content shows, then measure the page as it
-                # rests: back at the top, entrance animations finished (an endless one can't be).
-                page.evaluate("""async () => { const step = innerHeight * 0.8, wait = (ms = 60) => new Promise(r => setTimeout(r, ms));
-                  document.documentElement.style.scrollBehavior = 'auto'; document.body.style.scrollBehavior = 'auto';  // jump, don't glide
-                  const mark = () => document.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => {
-                    for (let n = h; n && n.nodeType === 1; n = n.parentElement) if (parseFloat(getComputedStyle(n).opacity) === 0) return;
-                    if (h.getBoundingClientRect().top < innerHeight && h.getBoundingClientRect().bottom > 0) h.dataset.dcSeen = '1'; });
-                  const settle = () => document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} });
-                  for (let y = 0; y < document.documentElement.scrollHeight; y += step) { scrollTo(0, y); await wait(); settle(); mark(); }
-                  scrollTo(0, 0); await wait(300); }""")
-                page.evaluate("() => document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} })")
-                m = page.evaluate(MEASURE)
-                if m["over"] > 1:
-                    problems.append(f"{label} ({w}px): page scrolls sideways by {m['over']}px")
-                for e in errors:
-                    problems.append(f"{label}: script error: {e}")
-                fp, fw = frame_findings(page.evaluate(FRAME), label, screen or brief)
-                if brief:
-                    bm = page.evaluate(BRIEF_MEASURE)
-                    if label == "desktop":
-                        for c in bm["cards"][:4]:
-                            problems.append(f"brief: text in cards: {c['n']} sibling boxes over 30 words each in "
-                                            f"{c['where']!r}; draw the relation as a figure, or make it a table or a toggle")
-                    else:
-                        a = bm["answer"]
-                        if a is None:
-                            warnings.append("brief: no element has data-answer; mark the bottom line so the first "
-                                            "phone screen can be checked")
-                        elif not a["vis"] or a["bottom"] > bm["H"]:
-                            problems.append(f"brief: the data-answer block ends {a['bottom']}px down, below the first "
-                                            f"phone screen ({bm['H']}px); move the bottom line up")
-                        for c in bm["clipped"][:4]:
-                            problems.append(f"brief: {c['text']!r} runs to {c['right']}px on a {w}px phone and is cut off; "
-                                            "wrap it, or put it in its own overflow-x: auto box")
-                        if bm["first"] > 120:
-                            warnings.append(f"brief: {bm['first']} words on the first phone screen; aim for the "
-                                            "bottom line, the next step and the start of the key figure")
-                        if bm["small"]:
-                            warnings.append("brief: SVG text drawn under 12px at phone width: " + "; ".join(
-                                f"{x['text']!r} {x['px']}px" for x in bm["small"][:5]) +
-                                "; use a viewBox at most 400 wide or larger text")
-                problems += fp
-                warnings += fw
-                if label == "phone":
-                    if m["small"]:
-                        warnings.append(f"phone: {m['small']} text element(s) under 14px")
-                    if m["tiny"]:
-                        warnings.append(f"phone: tap targets under 44px: {', '.join(m['tiny'][:6])}")
-                    # Contrast doesn't change with width, so it is reported once, from the phone render.
-                    bad = [x for x in m["low"] if x["ratio"] < 3]
-                    faint = [x for x in m["low"] if x["ratio"] >= 3]
-                    if bad:
-                        problems.append("text contrast under 3:1: " + "; ".join(
-                            f"{x['text']!r} {x['ratio']}:1" for x in bad[:6]))
-                    if faint:
-                        warnings.append("text contrast under its target (4.5:1, or 3:1 for large text): " + "; ".join(
-                            f"{x['text']!r} {x['ratio']}:1" for x in faint[:6]))
-                png = out / f"{stem}-{label}.png"
-                page.screenshot(path=str(png), full_page=True)
-                written.append(png)
-            b.close()
+            try:
+                # One page, resized: in single-process mode, a second page crashes the browser.
+                page = b.new_page()
+                errors = []
+                page.on("pageerror", lambda e: errors.append(str(e).splitlines()[0] if str(e) else "error"))
+                for label, w, h in (("desktop", 1280, 800), ("phone", 390, 844)):
+                    errors.clear()
+                    page.set_viewport_size({"width": w, "height": h})
+                    page.goto(target)
+                    page.wait_for_timeout(400)
+                    # Scroll through once so reveal-on-scroll content shows, then measure the page as it
+                    # rests: back at the top, entrance animations finished (an endless one can't be).
+                    page.evaluate("""async () => { const step = innerHeight * 0.8, wait = (ms = 60) => new Promise(r => setTimeout(r, ms));
+                      document.documentElement.style.scrollBehavior = 'auto'; document.body.style.scrollBehavior = 'auto';  // jump, don't glide
+                      const mark = () => document.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => {
+                        for (let n = h; n && n.nodeType === 1; n = n.parentElement) if (parseFloat(getComputedStyle(n).opacity) === 0) return;
+                        if (h.getBoundingClientRect().top < innerHeight && h.getBoundingClientRect().bottom > 0) h.dataset.dcSeen = '1'; });
+                      const settle = () => document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} });
+                      for (let y = 0; y < document.documentElement.scrollHeight; y += step) { scrollTo(0, y); await wait(); settle(); mark(); }
+                      scrollTo(0, 0); await wait(300); }""")
+                    page.evaluate("() => document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} })")
+                    m = page.evaluate(MEASURE)
+                    if m["over"] > 1:
+                        problems.append(f"{label} ({w}px): page scrolls sideways by {m['over']}px")
+                    for e in errors:
+                        problems.append(f"{label}: script error: {e}")
+                    fp, fw = frame_findings(page.evaluate(FRAME), label, screen or brief)
+                    if brief:
+                        bm = page.evaluate(BRIEF_MEASURE)
+                        if label == "desktop":
+                            for c in bm["cards"][:4]:
+                                problems.append(f"brief: text in cards: {c['n']} sibling boxes over 30 words each in "
+                                                f"{c['where']!r}; draw the relation as a figure, or make it a table or a toggle")
+                        else:
+                            a = bm["answer"]
+                            if a is None:
+                                warnings.append("brief: no element has data-answer; mark the bottom line so the first "
+                                                "phone screen can be checked")
+                            elif not a["vis"] or a["bottom"] > bm["H"]:
+                                problems.append(f"brief: the data-answer block ends {a['bottom']}px down, below the first "
+                                                f"phone screen ({bm['H']}px); move the bottom line up")
+                            for c in bm["clipped"][:4]:
+                                problems.append(f"brief: {c['text']!r} runs to {c['right']}px on a {w}px phone and is cut off; "
+                                                "wrap it, or put it in its own overflow-x: auto box")
+                            if bm["first"] > 120:
+                                warnings.append(f"brief: {bm['first']} words on the first phone screen; aim for the "
+                                                "bottom line, the next step and the start of the key figure")
+                            if bm["small"]:
+                                warnings.append("brief: SVG text drawn under 12px at phone width: " + "; ".join(
+                                    f"{x['text']!r} {x['px']}px" for x in bm["small"][:5]) +
+                                    "; use a viewBox at most 400 wide or larger text")
+                    problems += fp
+                    warnings += fw
+                    if label == "phone":
+                        if m["small"]:
+                            warnings.append(f"phone: {m['small']} text element(s) under 14px")
+                        if m["tiny"]:
+                            warnings.append(f"phone: tap targets under 44px: {', '.join(m['tiny'][:6])}")
+                        # Contrast doesn't change with width, so it is reported once, from the phone render.
+                        bad = [x for x in m["low"] if x["ratio"] < 3]
+                        faint = [x for x in m["low"] if x["ratio"] >= 3]
+                        if bad:
+                            problems.append("text contrast under 3:1: " + "; ".join(
+                                f"{x['text']!r} {x['ratio']}:1" for x in bad[:6]))
+                        if faint:
+                            warnings.append("text contrast under its target (4.5:1, or 3:1 for large text): " + "; ".join(
+                                f"{x['text']!r} {x['ratio']}:1" for x in faint[:6]))
+                    png = out / f"{stem}-{label}.png"
+                    page.screenshot(path=str(png), full_page=True)
+                    written.append(png)
+            finally:
+                close(b)
     except Exception as e:
         return [f"--shots asked for but the capture failed: {type(e).__name__}: {str(e).splitlines()[0] if str(e) else ''}"], []
     if len(written) != 2 or any(p.stat().st_size == 0 for p in written):

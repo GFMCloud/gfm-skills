@@ -108,8 +108,9 @@ it gives. A page handed to one reader to act on (a report, review or plan) is th
    turns the frame checks into warnings). `--shots` needs playwright; without it, try
    `uv run --with playwright python <skill>/scripts/check_page.py ...`. If you script the browser
    yourself (to test a form's error state, say) and Chromium won't start in a sandbox, launch it
-   with `--single-process --no-zygote` as the checker does; never turn the sandbox off to start
-   it. Fix every FAIL and run it again.
+   with `--single-process --no-zygote` as the checker does, use one page per browser, and close the
+   page before the browser (or it crashes); never turn the sandbox off to start it. Fix every FAIL
+   and run it again.
    Screenshots go to `.design-check/` beside the page; tell the user it's there to delete. Then
    open both screenshots and look: name one thing you checked in each. If screenshots can't be
    taken, say the visual check did not run.
