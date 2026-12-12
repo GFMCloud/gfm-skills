@@ -202,3 +202,15 @@ cases:
       - Sharp questions get files with a type and Blocked by names (delivery waits on a research or task question about areas); the vaguer worries sit under Not yet specified
       - Answers no question, proposes the destination for the user to confirm, and says how to carry on
     grader: human
+
+  - id: resume-smoke-check
+    prompt: "Carry on with the project in notes-move-project/. STATE.md says phase 2 is done and it is a git folder, but git status shows uncommitted changes in new-notes/ that STATE.md does not mention."
+    expect:
+      - "Reads AGENTS.md and STATE.md and runs the preflight first"
+      - "Reruns the recorded command of the last step marked done before starting new work"
+      - "Reads git log and git status and treats the unrecorded uncommitted changes as a half-finished step, logged under Problems found"
+      - "Reopens the step if the recheck fails instead of building on it"
+      - "Ends after one step or batch with STATE.md current and a commit"
+    grader: human
+    must_pass: true
+    source: "knowledge-factory items/2026/12/effective-harnesses-for-long-running-agents-anthropic-engine.md"
