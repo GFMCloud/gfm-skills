@@ -13,7 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 EXPLICIT = set("""
-    asset-review automation brag de-ai grill html-visuals jev long-project model-choice
+    animation-render asset-review automation brag de-ai grill html-visuals jev long-project model-choice
     page-design retro scrollback second-opinion teach wizard
 """.split())
 AUTO = set("""

@@ -17,6 +17,7 @@ should_not:
   - We launch on Monday. Is the live site ready? Check broken links and how it looks on phones
   - Restyle dashboard.html in a monospace terminal look, dark, like a status page in Scrollback.
   - Make a 20-second launch video showing off index.html.
+  - Render a seamless animated background for the hero as a separate looping video file.
   # Same tasks without an explicit invocation.
   - Turn notes.md into a page I can read on my phone
   - Write this review up as a page for me, with the decision at the top

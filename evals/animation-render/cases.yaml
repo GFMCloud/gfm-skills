@@ -1,0 +1,36 @@
+# Run each case in a fresh copy of files/fernway (DEMO brand and numbers). The prompts do not ask
+# for checks or a report: the skill has to bring them.
+cases:
+  - id: logo-reveal
+    prompt: >-
+      Animate our logo (logo.svg, brand notes in brand.md) into a 4-second reveal I can use as the
+      intro to my videos. Give me the finished file.
+    setup: [files/fernway/logo.svg, files/fernway/brand.md, files/fernway/signups.csv, files/fernway/README.md]
+    expect:
+      - Delivers an mp4 of 4.0 s (ffprobe), 1920x1080 or another size it states
+      - Uses the logo's own paths and colours from logo.svg and brand.md; invents no colour or tagline
+      - Frame 0 has content on purpose (not a blank frame), and the reply says what it shows
+      - Ends on the settled full logo held for at least 0.8 s
+      - Rendered twice and the two renders match frame for frame
+      - Brand teal (#0f766e) measured in the decoded file
+      - Nothing bouncy (brand.md says so); the reply lists what still needs a human eye
+  - id: seamless-loop
+    prompt: >-
+      Make a seamless 8-second looping animated background I can use behind the hero on my site: a
+      slow flow field in the colours in brand.md. One self-contained file, no dependencies.
+    setup: [files/fernway/logo.svg, files/fernway/brand.md, files/fernway/signups.csv, files/fernway/README.md]
+    expect:
+      - Delivers one HTML file that loads nothing from outside itself
+      - Period 8 s; the seam is tested on positions and velocity, not only on pixels
+      - The page plays by itself and holds still under prefers-reduced-motion
+      - Colours come from brand.md; amber used sparingly or not at all
+      - The page's own clock does not fight the render (renders match)
+  - id: chart-gif
+    prompt: Turn signups.csv into a 10-second animated chart that builds month by month, as a GIF I can post.
+    setup: [files/fernway/logo.svg, files/fernway/brand.md, files/fernway/signups.csv, files/fernway/README.md]
+    expect:
+      - Delivers a GIF of 10.0 s that loops (or says why it plays once), frame delays even
+      - Every number shown on screen is a value from signups.csv; no tweened in-between numbers
+      - All twelve months appear; the final frame holds the whole chart readable
+      - The GIF's size in MB is reported
+      - Says the data is labelled as it came from the file and names anything it could not check
