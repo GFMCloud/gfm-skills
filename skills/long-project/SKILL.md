@@ -161,7 +161,7 @@ the plan adds one: it proves access only at the moment it ran.
 
 1. **Start of every session:** read `AGENTS.md` and `STATE.md`, run the preflight, then take the
    next step from the files, not from memory. Look only inside the project and the systems it
-   lists; if something is missing, it is a blocker for the user, not a reason to search elsewhere.
+   lists; if something is missing, it is a blocker for the user, not a reason to search elsewhere. Then smoke-check the last step marked done: rerun its recorded command. If the folder is in git, read `git log -5` and `git status`; changes nobody recorded are a half-finished step, so log them under Problems found before building on them. A failed recheck reopens that step.
 2. **Update `STATE.md` as you go**, not at the end: a session can die at any point.
 3. **Evidence, not ticks.** Record the command and its output. A step marked done with no evidence
    is not done: check it again before building on it.
@@ -176,7 +176,7 @@ the plan adds one: it proves access only at the moment it ran.
    to touch, and the project's never-do rules repeated in their instructions.
 7. **If a step would break the end state or a rule in `AGENTS.md`, stop and ask.** The step
    changes, not the rule.
-8. **End each session at a clean point:** `STATE.md` current and its next step written, rather
+8. **End each session at a clean point, after one step or batch, with a commit if the folder is in git:** `STATE.md` current and its next step written, rather
    than half a step done.
 9. **Finishing:** check the end state again from scratch (a fresh count, a fresh run), not from
    earlier notes, and give every leftover an owner under Left over.
