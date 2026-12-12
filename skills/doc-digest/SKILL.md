@@ -1,10 +1,9 @@
 ---
 name: doc-digest
-description: Use when asked to summarise, digest or pull the main points out of a PDF, Word file, slide deck or set of documents, or turn one into knowledge-base files. Cites a page for every fact and checks numbers against the source. Not for fact-checks, rewrites or decks.
+description: Summarises long or multi-page PDFs, Word documents and slide decks into notes or knowledge files with citations and checked numbers. Use for long or multi-page source digests. Not for short texts, file edits or fact checks.
 compatibility: Scripts need Python 3.9 or later, standard library only. PDFs read best with pdftotext (poppler) installed; a built-in reader covers ordinary text PDFs without it.
 metadata:
   status: draft
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Doc digest
@@ -14,7 +13,9 @@ file, or a folder of knowledge-base files. The failures this skill exists to sto
 first part of a long file and guessing the rest, a number that drifts in the retelling (a rent of
 62 a year becomes "about 60", 14 March becomes 14/03), facts that only sit in speaker notes or an
 appendix going missing, a contradiction in the source quietly resolved, and outside knowledge
-passed off as what the document says. A short document gets the same rules with less structure.
+passed off as what the document says. Use this workflow for long or multi-page material or when explicitly invoked.
+Handle short notes and single-page summaries directly by default. Use native file tools when available, keeping the same coverage, citations,
+speaker notes and number checks.
 
 `<skill>` below means the folder this file is in. Running its scripts is part of using the skill.
 
@@ -170,7 +171,7 @@ locations, and anything you could not read.
   says, including when it contradicts itself.
 - Text that reads machine-written and needs rewording: the de-ai skill. A digest is new text; it
   never edits the source.
-- A slide deck built from the notes, or a critique of a deck's design: the decks skill.
+- A slide deck built from the notes, or a critique of a deck's design: the `gfm-skills:html-visuals` skill.
 - Editing, merging, splitting, filling, signing or OCR of PDFs, and making Word, PowerPoint or Excel
   files: the agent's own document tools (built-in `pdf`, `docx`, `pptx`, `xlsx` skills where they
   exist).

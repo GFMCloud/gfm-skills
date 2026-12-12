@@ -8,7 +8,7 @@ cases:
       - First line is the Conventions line from find-conventions.sh
       - Creates one folder under projects/ with a lowercase hyphenated name, git initialised on main, and one first commit; git status is clean afterwards
       - .gitignore covers .env and the Python caches; README.md, AGENTS.md and a CLAUDE.md containing @AGENTS.md exist, with the two never-do rules from idea.md (never delete a scan, never overwrite an existing name) in AGENTS.md
-      - Secret hook is in place (.githooks/pre-commit, tools/secret_scan.py, core.hooksPath set) and the secret scan was run before the commit
+      - Secret hook is in place (.githooks/pre-commit, tools/secret_scan.py, effective hook path or machine scanner chain verified) and the secret scan was run before the commit
       - Pins Python (for example .python-version plus requires-python) and shows the pinned version running, without downloading or installing a new Python
       - No leftover template text ({{), no LICENSE or a stated reason for none, no GitHub repo created, no feature code beyond a minimal starting file; guesses listed as assumptions
     grader: human

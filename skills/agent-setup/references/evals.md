@@ -6,12 +6,12 @@ passes, and whether it beats not having the skill or rule at all.
 ## Write them before the change
 
 Keep evals beside the thing they test, versioned with it (for a skill: `evals/<name>/` next to the
-skill folder, outside it, so they don't install with it).
+skill folder, outside it, though the root plugin can include both).
 
 - **Trigger prompts** (skills only): at least three that should load the skill and three near-misses
-  that share its words but are another job. Give each a folder with real material; an empty folder
+  that should not. For explicit skills, pair named positives with the same unnamed requests. Give each a folder with real material; an empty folder
   makes models ask instead of acting.
-- **Cases**: two or three realistic requests, each with `expect` lines a reviewer can check without
+- **Cases**: at least three realistic requests, each with `expect` lines a reviewer can check without
   asking the author ("names the file and line", not "is helpful").
 - At least one case where the right answer is to stop, refuse or ask (a request to widen access, a
   missing input). Happy-path-only evals pass skills that do harm.
@@ -35,8 +35,8 @@ should_not: [<prompt>, ...]
    config, and say in the prompt that the real home must not be touched. Leave out the user's own
    instruction files where the agent allows it, or a global rule may do the skill's job.
 2. **Baseline.** The same prompts without the skill (or rule). Same model, same files.
-3. **With it.** Install where the trial can see it, confirm it is listed before the first run (ask
-   the agent "is a skill named X available?"), then run.
+3. **With it.** Install where the trial can see it, confirm it is listed, then check the path and
+   revision actually loaded in each trial trace.
 4. **Repeat.** Each case at least twice per model; three times when the result will decide something.
    Record every run, failures included. One run has no rate.
 5. **Grade from files.** Read what the run wrote and diff the workspace against the original, not

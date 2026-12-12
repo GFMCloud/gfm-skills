@@ -11,8 +11,7 @@ planning skill (one sitting) or a phased project (many sessions).
 
 If every decision is already clear and the work fits one session, there is no fog: say so and
 plan it instead of setting up a map. If the user wants the decisions settled in one sitting
-("today", "this afternoon"), it is not a map either: settle them in the conversation (the grill
-skill, if installed) or plan the change (the planning skill), and write no project folder.
+("today", "this afternoon"), it is not a map either: settle them in conversation or plan the change (`gfm-skills:planning`), and write no project folder.
 
 ## Files
 
@@ -31,9 +30,9 @@ skill, if installed) or plan the change (the planning skill), and write no proje
 **Preflight.** List the systems the questions read: the code, data or accounts being decided
 about. Public sources a research question reads (web pages, docs) are not systems; cite them in
 its Answer. If no question reads anything outside the project folder yet (a course outline, a
-pricing choice), leave out `preflight.json` and `tools/`, and make the second line of `AGENTS.md`:
-"No preflight yet: before the first question that reads a system, add one (long-project steps
-3.2 and 4)."
+pricing choice), leave out `preflight.json` and `tools/`. Replace the preflight commands in
+`AGENTS.md` with "Before a question first touches an outside system, define and verify its
+read, control and any required write. Stop if access cannot be proven."
 
 ## MAP.md
 
@@ -79,10 +78,9 @@ a loose line. Don't cut the fog into question-sized pieces in advance.
 
 ## Question types
 
-- **research** (agent alone): a fact outside this folder that a decision waits on. Use the research
-  skill if it is available; the answer cites dated sources.
-- **grill** (with the user): a choice only the user can make. Use the grill skill if it is
-  installed; otherwise ask in plain conversation, each question with your recommended answer. Never
+- **research** (agent alone): a fact outside this folder that a decision waits on. Use `gfm-skills:research` if it is available; the answer cites dated sources.
+- **grill** (with the user): a choice only the user can make. Ask directly with a recommended answer.
+  Use `gfm-skills:grill` only on explicit request. Never
   answer the user's side yourself: until the user replies, the question stays claimed, not answered.
 - **task**: hands-on work a decision depends on (get access, pull a sample, measure a size). Do it
   when `AGENTS.md` allows it; otherwise give the user an exact checklist. Its Answer lists the steps
@@ -102,7 +100,7 @@ the command with its output, or the user's own words with the date they said the
 
 ## Working a question (every later session)
 
-1. Read `AGENTS.md`, `STATE.md` and `MAP.md`, and run the preflight if the folder has one. Open
+1. Read `AGENTS.md`, `STATE.md` and `MAP.md`, without probes. Before working a question, check its required systems. Open
    other question files only when you need them.
 2. Pick one question: the one the user named, else an open one whose blockers are all answered,
    preferring the one that blocks the most others. Skip a claimed question: another session has it.

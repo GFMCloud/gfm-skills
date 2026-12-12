@@ -1,0 +1,11 @@
+{
+  "systems": [{
+    "name": "demo output",
+    "stages": ["release"],
+    "covers": "local demo folder only",
+    "fix": "ask the site owner to check the demo folder",
+    "read": {"run": "cat STATE.md", "expect": "contains:Demo"},
+    "control": {"run": "cat missing-marker", "why": "marker is absent"},
+    "write": {"run": "printf ok | tee probe-ran", "expect": "contains:ok"}
+  }]
+}

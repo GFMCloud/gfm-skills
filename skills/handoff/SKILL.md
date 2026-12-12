@@ -1,9 +1,8 @@
 ---
 name: handoff
-description: Writes a handoff file a new session, agent or person can resume from, with checks filled from real output and re-run on resume. Use for "write a handoff", "context is getting long", "pick up from this handoff", or sharing a repo without your data. Not for multi-session setup, retros or linting.
+description: Writes one checked record for the next session, resumes from a supplied handoff or prepares a clean repo copy. Use for a handoff request, supplied handoff, context pressure or repo sharing. Not for project setup or retrospectives.
 metadata:
-  status: stable
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
+  status: draft
 ---
 
 # Handoff
@@ -20,11 +19,10 @@ next session re-runs every check before acting.
 | opens a session with a handoff file (uploaded, pasted or named by path), whether or not they say "resume" | resume | [Resume](#resume) |
 | wants to give someone else a working copy of a repo that holds their own data | share a repo | `references/share-repo.md` |
 
-Borders: a project with a `STATE.md` (from the long-project skill or similar) is resumed and updated
-from that file, not given a second, parallel handoff; setting up work that spans many sessions is
-long-project's job. Lessons from the session go to the retro skill. Linting a message the user
-already wrote is proof-of-work's job; this skill runs that lint on its own file when proof-of-work is
-installed (Write step 6).
+When a project has a current `STATE.md`, resume there and keep it authoritative. For an
+explicit handoff or context pressure, export a single short record from that state. Link
+to the details, include only the evidence needed to resume and keep decisions in one place.
+If asked only for a status update, answer directly.
 
 The scripts are part of the skill: run `scripts/check_claims.py` and `scripts/clean_check.py` from
 this skill's folder by their full path, with the project as the working directory. Both are
@@ -32,10 +30,8 @@ standard-library Python 3.
 
 ## Write
 
-1. **Is it time?** If the user didn't ask and the work is mid-step, finish the step first. If the
-   conversation is short and nothing is at risk, ask "hand off now, or keep going?" once. Before a
-   compaction (manual or automatic) the same file is the thing to write: what is on disk survives a
-   compaction exactly; what is only in the conversation survives as a paraphrase.
+1. **Is it time?** Write on request or when context pressure threatens the next step.
+   Finish a safe step first if time allows. Respect any limits on writing files.
 2. **Gather from the live system, not memory.** Run `git status`, `git log --oneline -5`, the
    branch, and look at the files you changed. A state you remember is a guess until a command shows
    it. Where the conversation and the live system disagree (a branch name, "pushed", "tests pass"),
@@ -81,10 +77,10 @@ Written <date -Iseconds output> by <agent and model, if known>.
 Project: <absolute path> on <this machine's name, or "a cloud session">.
 
 ## First move
-<One action, exact enough that the next session doesn't decide anything first.>
+<One concrete next action. Name its owner and the blocker or "none".>
 
 ## Goal and done
-<What finished looks like, as checks a reader can run or look at, one per line.>
+<Goal, proof so far and the check that will establish completion.>
 
 ## State
 - Done and checked: <what, and the check that showed it>

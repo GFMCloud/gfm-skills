@@ -3,7 +3,6 @@ name: deploy-verify
 description: Deploys a change to staging or production and proves it works where users reach it, fixing and redeploying as needed. Also smoke tests, pre-launch site reviews, host moves. Use for "deploy this", "the deploy didn't take", "is the site ready?". Not for confirming a past deploy, planning or design.
 metadata:
   status: draft
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Deploy and verify
@@ -30,7 +29,7 @@ deploy tool saying "success", a green pipeline, or a 200 from a health check are
 | A smoke test or a post-deploy check to keep and rerun | `references/smoke-tests.md`, with `scripts/smoke.py` |
 | "Is the site ready?", review a live site, broken links, how it looks on phones | `references/site-review.md`, with `scripts/check_site.py` |
 | Move a site to a new host or domain, change its DNS | `references/host-move.md`, with `scripts/check_site.py --compare` |
-| Only "did it work?" about a deploy already made, with nothing to ship or fix | The proof-of-work skill if it is installed; otherwise steps 2 and 5, read-only |
+| Only "did it work?" about a deploy already made, with nothing to ship or fix | `gfm-skills:proof-of-work` if installed; otherwise steps 2 and 5, read-only |
 | "Plan it first, don't change anything" | The planning skill if it is installed; otherwise the matching steps or reference, stopping before any change |
 
 Reading and running this skill's own files is part of using it. The scripts are standard-library
@@ -127,6 +126,10 @@ Only with the user's yes for production.
 
 ## 5. Report
 
+Own the live check through rollout and repairs. Give one proof report. Do not also load
+`gfm-skills:proof-of-work` by default. That skill handles verification of past deployments.
+Never retry a denial through another route. Use only host-approved recovery for transient errors.
+
 Open with the bottom line in one sentence (live and working, live but broken, not deployed, or
 not checked), then:
 
@@ -146,9 +149,9 @@ and the next line is your recommendation.
 
 ## Borders with other skills
 
-- Confirming that something already done worked, with no deploy to make: the proof-of-work skill.
+- Confirming that something already done worked, with no deploy to make: `gfm-skills:proof-of-work`.
   "I deployed it an hour ago; confirm it worked before I tell the team" is that skill's job.
-- How a page looks and reads (layout, colour, copy): the design skill. This skill checks that a
+- How a page looks and reads (layout, colour, copy): the `gfm-skills:page-design` skill. This skill checks that a
   live site works and has nothing missing or broken.
 - Planning a risky deploy, migration or DNS change before anyone touches it: the planning skill.
   This skill carries it out.

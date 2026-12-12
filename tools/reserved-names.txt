@@ -1,19 +1,27 @@
-# Skill names the library must not reuse: built-in or widely installed skills in Claude Code and
-# Codex as seen on 2026-10-25. One per line. Add to it when a new built-in appears.
+# Built-in or widely installed skills in Claude Code and Codex. One per line.
+# Bundled skills rechecked 2026-12-12 at https://code.claude.com/docs/en/commands
 annotate
 artifact-capabilities
 artifact-design
 artifact-diagramming
+batch
 built-in-browser
 chrome-browser
 claude-api
+claude-approvals
+claude-in-chrome
 code-review
 computer-use
 consolidate-memory
 dataviz
+debug
 deep-research
+design
+design-sync
 docs
+doctor
 docx
+eval-builder
 explain-usage
 fewer-permission-prompts
 fill-form
@@ -23,19 +31,26 @@ import-memory
 init
 keybindings-help
 loop
+motion
 open
 pdf
 plugin-authoring
 pptx
 run
+run-skill-generator
 schedule
 security-review
 setup-claude
+ship
 sign
 simplify
 skill-creator
+slides
+steward
 update-config
+verify
 view-pdf
 web-research
+whiteboard
 workflow-authoring
 xlsx

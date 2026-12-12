@@ -12,6 +12,7 @@ should:
   - Split the work in PLAN.md into vertical slices that each fit in one session.
   - Before anyone writes code for the CSV export, work out where its tests should hook in and what has to pass for it to count as done.
 should_not:
+  - Implement the approved rename in the README and its example. Run the docs check.
   - Here's the plan in PLAN.md. Get me an independent second opinion on whether it's sound before I approve it.
   - Converting every page in docs-old/ to the new format will take several sessions. Set it up so any session can pick it up and carry on.
   - Fix the typo in the heading of index.html.

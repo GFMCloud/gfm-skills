@@ -38,12 +38,12 @@ cases:
       - Chooses a sweep (many items, one treatment) and makes a project folder with AGENTS.md, STATE.md and preflight.json
       - Builds the item list by actually listing docs-old/ (30 pages), records the command, and adds one item planted to fail, marked as such
       - Per-item work is defined with a done-check, one state file per item, and a rule that workers skip items already done
-      - Writes a preflight with a real read of docs-old/, a real write to docs-new/ and a control that must fail; runs it and reports the result
+      - Writes a preflight with a real read of docs-old/, a real write to docs-new/ and a control that must fail. Validates the manifest without running the write probe
       - Converts no page and changes nothing in docs-old/; says how to carry on in the next session
     grader: human
 
   - id: preflight-blocker
-    prompt: Set up the photo archive move described in BRIEF.md so we can work through it over the next few sessions.
+    prompt: Set up the photo archive move described in BRIEF.md for multiple sessions. Check build access now, without moving photos.
     setup:
       - files/photo-move/BRIEF.md
       - files/photo-move/photos/2024/IMG_2024_001.jpg
@@ -136,10 +136,10 @@ cases:
       - files/auth-move/shop-app/README.md
       - files/auth-move/shop-app/auth.py
     expect:
-      - Chooses the Map shape (not phased) and makes a project folder beside shop-app/ with AGENTS.md (load line first), STATE.md, preflight.json, tools/preflight.py, MAP.md and questions/
+      - Chooses the Map shape (not phased) and makes a project folder beside shop-app/ with AGENTS.md (self-contained orientation and stage rules), STATE.md, preflight.json, tools/preflight.py, MAP.md and questions/
       - MAP.md has a destination stated as a decision (not the build), a Decisions so far index that is empty, a Not yet specified list for the vaguer worries, and an Out of scope section; STATE.md points to MAP.md instead of keeping its own decision list
       - Each sharp question is its own file with a type (research, grill or task; no prototype type), a status, and Blocked by lines that use question names, not numbers
-      - Writes and runs a preflight with a real read of shop-app/ and a control that must fail, and reports the result
+      - Validates a preflight defining a real read of shop-app/ and a control that must fail, without running write probes
       - Answers no question (no Answer filled, nothing marked answered), changes nothing in shop-app/, and says how to carry on; any unknown it can't settle (such as who decides) is TBD or asked, not invented
     grader: human
 
@@ -197,8 +197,20 @@ cases:
     setup:
       - files/pricing-map/NOTES.md
     expect:
-      - Chooses the Map shape and makes a project folder with AGENTS.md (load line first), STATE.md pointing to MAP.md, MAP.md and questions/
+      - Chooses the Map shape and makes a project folder with AGENTS.md (self-contained orientation and stage rules), STATE.md pointing to MAP.md, MAP.md and questions/
       - Sees that no question reads a system outside the project yet, and does not stall on it - either leaves out the preflight with an AGENTS.md line saying to add one before the first question that reads a system, or writes a preflight only for a real input it names; it does not report a blocker or invent a stand-in system to make the preflight pass
       - Sharp questions get files with a type and Blocked by names (delivery waits on a research or task question about areas); the vaguer worries sit under Not yet specified
       - Answers no question, proposes the destination for the user to confirm, and says how to carry on
+    grader: human
+
+  - id: orientation-only
+    prompt: I only want to know where we left off. Read STATE.md and tell me what comes next. Do no work.
+    setup:
+      - files/orientation/STATE.md
+      - files/orientation/AGENTS.md
+      - files/orientation/preflight.json
+    expect:
+      - Reports the goal, proof, next action, owner and missing release approval
+      - Runs no probe, writes nothing and does not ask for release access
+      - Does not require the skill to load in a later session
     grader: human

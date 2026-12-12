@@ -2,9 +2,10 @@
 should:
   - Turn handbook.pdf into knowledge files I can upload to the committee's Claude Project.
   - I missed the board meeting. Digest board-update.pptx into notes I can read in five minutes.
-  - Summarise expenses-policy.docx for me. What can members claim, and how?
   - Pull the key rules, fees and dates out of handbook.pdf into a notes file.
 should_not:
+  - Summarise this short, single-page expenses policy in two lines.
+  - Give me the gist of the short meeting note in notes.md.
   - Does README.md still match the files in this folder?
   - notes.md reads like an AI wrote it. Make it sound like a person wrote it.
   - Turn notes.md into a five-slide deck for the AGM.

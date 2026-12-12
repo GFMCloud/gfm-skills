@@ -1,5 +1,7 @@
 # Trials: second-opinion
 
+**Draft, 2026-12-12.** Run named prompts and their unnamed controls. Rerun all cases in Claude Code on the candidate before promotion. Earlier results below are historical.
+
 **2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15), and the trials below were ready for `stable`, but PR #3 then rewrote the Check job's review loop (steps 5 and 6, the report lines) and added "advisor" to the description, with only a listing probe after it. Open before `stable`: rerun the Check-job cases on Haiku (or Sonnet) and Opus on the current text.
 
 House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.

@@ -3,7 +3,7 @@
 
 Usage: python3 tests/check_page_brief.py
 
-Builds small pages in a temp folder, runs skills/design/scripts/check_page.py --brief on each and
+Builds small pages in a temp folder, runs skills/page-design/scripts/check_page.py --brief on each and
 checks the output. Cases marked shots need playwright and its Chromium; without them they print SKIP
 and the run exits 1, because a skipped check is not a pass. Standard library only.
 """
@@ -14,7 +14,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CHECK = os.path.join(os.path.dirname(HERE), "skills", "design", "scripts", "check_page.py")
+CHECK = os.path.join(os.path.dirname(HERE), "skills", "page-design", "scripts", "check_page.py")
 
 HEAD = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Test page</title>'

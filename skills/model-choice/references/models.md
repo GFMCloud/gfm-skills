@@ -1,8 +1,9 @@
 # Models, tiers and settings
 
-**Checked: 2026-10-26.** Everything here goes stale. Before naming a model, compare that date with
+**Model and API price rows checked 2026-12-12**, including the 2026-12-09 Fable price.
+Settings and local server notes were last checked 2026-10-26. Compare the relevant date with
 today: past 30 days, or if your own context names a model this file doesn't, recheck the pages in
-Sources (the `research` skill does this well) and say which facts you rechecked. Vendor model pages
+Sources (`gfm-skills:research` does this well) and say which facts you rechecked. Vendor model pages
 carry no dates; changelogs do.
 
 ## Contents
@@ -21,32 +22,26 @@ price band.
 | Tier | For | Claude Code (Anthropic API) | Codex (ChatGPT sign-in, paid plans) |
 | :--- | :--- | :--- | :--- |
 | fast | Mechanical, well-defined, high-volume work; narrow subagent slices | Haiku 5.5, alias `haiku` | GPT-6 Luna, `gpt-6-luna` |
-| everyday | Well-specified coding, drafting, analysis; most subagents | Sonnet 5.5, alias `sonnet` | GPT-6.1 Sol, `gpt-6.1-sol`, at low or medium effort; GPT-6.1 Terra, `gpt-6.1-terra`, for writing and visual work |
-| strong | Unclear requirements, design across parts, high stakes, long agentic coding | Opus 5.5, alias `opus` | GPT-6.1 Sol at high or xhigh effort |
-| top | The hardest reasoning and multi-hour unattended runs, after the strong tier at high effort fell short | Fable 5.2, alias `fable` | Astra, `gpt-6-astra` |
+| everyday | Well-specified coding, drafting, analysis; most subagents | Sonnet 5.5, alias `sonnet` | GPT-6.2 Sol, `gpt-6.2-sol`, at low or medium effort; GPT-6.1 Terra, `gpt-6.1-terra`, for writing and visual work |
+| strong | Unclear requirements, design across parts, high stakes, long agentic coding | Opus 5.5, alias `opus` | GPT-6.2 Sol at high or xhigh effort |
+| top | The hardest reasoning and multi-hour unattended runs, after the strong tier at high effort fell short | Fable 5.2, alias `fable` | GPT-6.3 Astra, `gpt-6.3-astra` |
 
-Vendor starting points:
+Anthropic suggests starting with Opus, then trying Fable if harder tasks still fall short.
+Codex offers Sol for everyday tasks and Astra for difficult work when available. Check
+the account's model picker. The effort choices in the table are starting suggestions.
 
-- Anthropic: "start with Claude Opus 5.5 for most workloads", moving to Fable 5.2 when evals at
-  `xhigh` or `max` effort still fall short; "Tuning effort is often a better lever than switching
-  models." Haiku 5.5 is named for classification, extraction, routing and subagent tasks.
-- OpenAI (Codex): if no model is set, the client uses a recommended default. Sol is "a lower-cost
-  option with near-Astra performance"; Luna suits "focused, repeatable tasks"; Terra suits writing,
-  visual understanding and computer use (needs Codex CLI 0.159.0 or later; the Codex changelog
-  of 2026-10-26 lists it for Plus, Pro, Business, Enterprise and Edu). (Paraphrased from the
-  Codex models page and changelog.)
-
-List prices per million tokens, input / output, 2026-10-26 (API rates; subscription plans count
+List prices per million tokens, input / output, 2026-12-12 (API rates; subscription plans count
 usage differently):
 
 | Claude | Price | Note | OpenAI | Price |
 | :--- | :--- | :--- | :--- | :--- |
-| Fable 5.2 | 8 / 40 USD (2026-12-09) | cache reads 0.025x input | Astra | 10 / 50 USD |
-| Opus 5.5 | 4 / 20 USD | cache reads 0.05x input | 6.1 Sol | 2 / 10 USD |
+| Fable 5.2 | 8 / 40 USD (2026-12-09) | cache reads 0.025x input | 6.3 Astra | 8 / 40 USD |
+| Opus 5.5 | 4 / 20 USD | cache reads 0.05x input | 6.2 Sol | 2 / 10 USD |
 | Sonnet 5.5 | 2 / 10 USD | cache reads 0.05x input | 6.1 Terra | 1 / 5 USD |
 | Haiku 5.5 | 0.10 / 0.50 USD | 0.50 / 2.50 over 100K-token prompts | 6 Luna | 0.10 / 0.50 USD |
 
-All four Claude models and all four OpenAI models listed have a context window of about 1M tokens.
+The four Claude models list 1M-token context windows. Check the actual client limit.
+Codex supports up to 872,000 tokens for the Astra and Sol versions above.
 
 ## Claude Code
 
@@ -105,7 +100,7 @@ model stays in memory 5 minutes after the last request by default (`keep_alive`)
 
 ## Sources
 
-All read 2026-10-26. Vendor pages are undated unless noted.
+Model overviews and price tables rechecked 2026-12-12. Other references read 2026-10-26.
 
 - Claude models overview, prices, choosing a model, deprecations, effort:
   https://platform.claude.com/docs/en/about-claude/models/overview,

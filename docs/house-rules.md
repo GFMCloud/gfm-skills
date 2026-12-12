@@ -12,7 +12,7 @@ the checker's output.
 | 4 | The description is at most 300 characters (aim for about 250); hard limit 1,024 | Warn over 300, Fail over 1,024 |
 | 5 | The `SKILL.md` body is under 500 lines and about 5,000 tokens. Put the key steps and any required output line near the top | Fail over 500 lines, Warn over 5,000 tokens |
 | 6 | Every file the skill points to exists; references are one level deep; reference files over 100 lines start with a `## Contents` list | Fail |
-| 7 | A `stable` skill has at least 3 eval cases (each with a prompt and an expect list) and at least 3 prompts that should load it and 3 near-misses that should not, in `evals/<name>/` (see `docs/evals.md`) | Fail for stable, Warn for draft |
+| 7 | A `stable` skill has at least 3 eval cases (each with a prompt and an expect list) and at least 3 prompts that should load it and 3 prompts that should not (for explicit skills, pair named positives with unnamed negatives), in `evals/<name>/` (see `docs/evals.md`) | Fail for stable, Warn for draft |
 | 8 | Before a skill is marked `stable`, it has passed its Claude Code trials (Haiku, Sonnet, Opus; Sonnet may stand in for Haiku) on its current text. A Codex try is optional and recorded in `metadata.codex-check` when run (Graham, 2026-12-05) | Checklist |
 | 9 | No secrets, no employer terms, no invisible characters, no tracked `local/` files, and a licence file beside any borrowed text. Scans cover every file git would publish, plus branch names, commit messages and PR text | Fail |
 | 10 | Every check has a test fixture that makes it fail; finding zero skills fails | Fail |

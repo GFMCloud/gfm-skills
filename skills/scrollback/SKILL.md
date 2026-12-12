@@ -1,9 +1,8 @@
 ---
 name: scrollback
-description: Builds, restyles, checks or edits pages (charts included) in Scrollback, a dark monospace terminal-style design system for dashboards, status pages, docs, invoices and logs. Use for "make it look like a terminal", "monospace look" or "Scrollback". Not for brand sites, decks or standalone charts.
+description: Builds and checks dark monospace Scrollback pages with its own components and chart rules. Use when explicitly named for dashboards, logs, invoices or docs in that style. Not for brand sites, slides or standalone charts.
 metadata:
-  status: stable
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
+  status: draft
 ---
 
 # Scrollback
@@ -24,7 +23,7 @@ the project; nothing else is written there except the checker's screenshots.
 | An existing page turned into this look ("make it look like a terminal") | **Restyle** |
 | A change to a page that is already Scrollback (a new chart, section or table) | **Edit**: as Build, inside the existing page; charts follow components.md, pattern 5 |
 | "Does this follow Scrollback?" or "what's off?" | **Check**: run the checker, report, change nothing |
-| design, decks or diagrams to use Scrollback colours | **Export**: see "Using it elsewhere" |
+| `gfm-skills:page-design` or `gfm-skills:html-visuals` to use Scrollback colours | **Export**: see "Using it elsewhere" |
 
 ## 1. Fit check (before any file)
 
@@ -34,7 +33,7 @@ logs, changelogs, status pages, internal tools, technical write-ups.
 It does not fit persuasion or storytelling, consumer marketing, or anything built around photos or
 illustration. It also loses to a project's own brand or design system (`.agents/brand/`, a tokens
 file, an established stylesheet) unless the user asked for Scrollback by name. In those cases say
-so in one or two sentences, point to the `design` skill for branded or marketing pages, and stop
+so in one or two sentences, point to the `gfm-skills:page-design` skill for branded or marketing pages, and stop
 unless the user has already told you to go ahead anyway. Never bend Scrollback into another look:
 no photos inside frames, no second accent, no rounded "friendly" version.
 
@@ -122,7 +121,7 @@ checked with `--allow-tokens`, which runs the contrast floors on the new values.
 
 ## Using it elsewhere
 
-- **design, decks, diagrams**: these read brand tokens. If the user wants them in Scrollback colours,
+- `gfm-skills:page-design` and `gfm-skills:html-visuals`: these read brand tokens. If the user wants them in Scrollback colours,
   copy `references/brand/tokens.json` and `references/brand/guidelines.md` into the project's
   `.agents/brand/` (ask before overwriting one that exists). Say plainly that this carries the
   palette and font and the guidelines as preferences only; the full system (frames, components,

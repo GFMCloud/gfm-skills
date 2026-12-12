@@ -3,7 +3,6 @@ name: agent-setup
 description: Use when asked to make, tighten or test a skill or its description, A/B skills against a baseline, add or trim AGENTS.md or CLAUDE.md rules, allow or block a command, cut permission prompts, add a guard hook, or check which skills overlap. Tests first. Not for others' packs, retros or schedules.
 metadata:
   status: draft
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Agent setup
@@ -24,7 +23,7 @@ of using it, even when the folder sits under `~/.claude/skills` or `~/.agents/sk
    asking") is that yes for a rule matching only that command, nothing wider. Narrowing (a deny
    rule, a block hook) can go ahead once tested.
 3. No secrets in config. A token or password belongs in the environment or a password manager;
-   config refers to it by name. Never print a value you find.
+   config refers to it by name. Never ask for secrets in chat or print a value you find.
 
 **End every reply that changes something with this block:**
 
@@ -141,6 +140,11 @@ give the user the exact command to run.
 
 Tell the user when the change takes effect: Claude Code reloads settings files as they change, but
 new skills and instruction files may need a new session; Codex reads rules and config at startup.
+
+For each client in scope, verify in a fresh session which path and revision actually loaded.
+Check for duplicates from links, uploads and plugins. Use a named request, a matching unnamed
+request and a near miss. An inventory or plausible answer alone cannot prove selection.
+Report any client or route you could not observe as unverified.
 
 ## 6. Audit
 
