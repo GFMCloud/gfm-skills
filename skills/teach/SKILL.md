@@ -1,9 +1,8 @@
 ---
 name: teach
-description: Use when asked to teach me a topic over several sessions, set up lessons, or for the next lesson. Keeps a learning folder (why, sources, what has stuck) and writes short HTML lessons with practice. Not for one-off explanations, summaries (doc-digest), research or project work (long-project).
+description: Keeps a learning folder with lessons, sources and recall practice. Use when explicitly named to start or continue a course across sessions. Not for a single explanation or summary.
 metadata:
-  status: stable
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
+  status: draft
 ---
 
 # Teach

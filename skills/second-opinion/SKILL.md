@@ -1,9 +1,8 @@
 ---
 name: second-opinion
-description: Gets independent second opinions (advisor or Fable reviews) on a decision, plan, draft or finished work from reviewers who never saw the conversation, and shows where they disagree. Use for "review it before I start", go/no-go calls, tradeoffs or "am I anchored?". Not for code review or facts.
+description: Gets independent reviews of a decision, draft or finished work and shows where reviewers disagree. Use when explicitly named for a tradeoff or review panel. Not for code review or fact checks.
 metadata:
   status: draft
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Second opinion
@@ -11,6 +10,11 @@ metadata:
 A long conversation anchors everyone in it, including you. A second opinion is only worth having if
 it comes from a context that did not see the first one. Independence comes from **what the reviewer
 is given**, not from telling it to be neutral.
+
+Keep required reviews even when routine second opinions are opt-in. A project's stricter
+review limit takes precedence over the portable loop below. For a three-blocking-round
+reset, stop after the third blocking round, record unresolved findings and evidence, and
+reassess the approach before starting fresh. A reset never counts as approval.
 
 **First, pick the mode:**
 
@@ -21,9 +25,9 @@ is given**, not from telling it to be neutral.
 | A fact that can be looked up or computed | Neither. Answer it and say no panel was needed |
 
 A draft that only needs checking against one source document is a plain fact check, not this skill
-(`doc-vs-reality` in this library). Use **Check** when the user asks for independent reviewers, or
+(`gfm-skills:doc-vs-reality` in this library). Use **Check** when the user asks for independent reviewers, or
 when the work must meet a rubric rather than match one source. Questioning the user themselves
-until their decisions are settled is the grill skill; this skill asks reviewers who never saw the
+until their decisions are settled belongs to `gfm-skills:grill` on explicit request. This skill asks reviewers who never saw the
 conversation.
 
 ## How to get an independent reviewer
@@ -86,7 +90,7 @@ The decision stays with the user. One round is the default; for another, ask a n
 3. **Gate:** it passes only when both reviewers pass every criterion. A problem only one reviewer
    found is still real; that miss is what the second reviewer is for.
 4. **Fix only what was flagged.** No rewrites, no improvements nobody asked for.
-5. **Review the fix, with the model sized to the round.** Rounds 1 and 2 use two new reviewers on
+5. **Review the fix within the project limit.** The following defaults apply only when no stricter limit exists. Rounds 1 and 2 use two new reviewers on
    the strongest model you can reach, each given the whole draft. If round 1 or 2 passes, stop:
    PASS. Each later round is one re-check on a cheaper everyday model, given only the previous
    round's diff and the rubric lines it touched. The **final round** comes when a re-check passes

@@ -4,7 +4,6 @@ description: Use when asked to match or dedupe records whose names or IDs don't 
 compatibility: The script needs Python 3.9 or later, standard library only. Reads CSV, TSV and XLSX.
 metadata:
   status: stable
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Data matching

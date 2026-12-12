@@ -1,9 +1,8 @@
 ---
 name: retro
-description: Runs a short, evidence-based retrospective on one session or piece of work and sends each lesson to where it will be used next time (instructions, memory, a check, a decision record, or nowhere). Use after a fix, a failure or a decision. Not for multi-week reviews (long-project) or status reports.
+description: Reviews one session, fix or decision and recommends where to record lessons. Use when explicitly named for a retrospective. Not for routine completion reports or multi-week reviews.
 metadata:
-  status: stable
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
+  status: draft
 ---
 
 # Retro

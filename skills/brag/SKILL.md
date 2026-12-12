@@ -1,11 +1,10 @@
 ---
 name: brag
-description: Turns a project or website into a 15 to 25 second launch video with music, sound and a caption, from its real UI and words. Use for "make a launch or promo video", "brag about this", "show off what I built". Not for decks, diagrams, charts, screen recordings or editing footage.
+description: Turns real project screens into a short launch video with music, captions and a poster. Use when explicitly named for a promo or launch video. Not for presentations, screen recordings or editing footage.
 license: MIT (text, scripts, cue files); bundled music CC BY 4.0; sound effects CC0
 metadata:
-  status: stable
+  status: draft
   upstream: "latent-spaces/brag@cb89b9f"
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Brag

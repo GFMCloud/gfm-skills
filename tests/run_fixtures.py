@@ -18,6 +18,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unittest
+
+import test_routing
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -104,6 +107,8 @@ CASES = {
     "R7 bad status": case({**G, S: skill_md(meta="  status: beta\n")}, ["FAIL R7"]),
     "R7 case without expect": case({**G, "evals/status-update/cases.yaml": CASES_YAML.replace("    expect: [three bullets]\n", "", 1)}, ["FAIL R7"]),
     "R7 too few near-miss triggers": case({**G, "evals/status-update/triggers.yaml": "should: [a, b, c]\nshould_not: [d, e]\n"}, ["FAIL R7"]),
+    "R7 trigger parsed as mapping": case({**G, "evals/status-update/triggers.yaml": TRIGGERS_YAML.replace(
+        "should: [", "should: [{wrong: type}, ")}, ["FAIL R7"]),
     "R7 missing setup file": case({**G, "evals/status-update/cases.yaml": CASES_YAML.replace("  - id: one\n", "  - id: one\n    setup: [files/notes.md]\n")}, ["FAIL R7"]),
     "R9 zero-width space": case(G, ["FAIL R9"], hidden=0x200B),
     "R9 left-to-right mark": case(G, ["FAIL R9"], hidden=0x200E),
@@ -212,7 +217,9 @@ def run_case(title, c):
 def main():
     results = [run_case(t, c) for t, c in CASES.items()]
     print(f"{sum(results)} of {len(results)} fixture cases behaved as expected")
-    sys.exit(0 if all(results) else 1)
+    suite = unittest.defaultTestLoader.loadTestsFromModule(test_routing)
+    routing = unittest.TextTestRunner().run(suite)
+    sys.exit(0 if all(results) and routing.wasSuccessful() else 1)
 
 
 if __name__ == "__main__":

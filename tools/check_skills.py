@@ -268,7 +268,10 @@ def eval_problems(root, name):
         problems.append("triggers.yaml is missing or unreadable")
     else:
         for key in ("should", "should_not"):
-            items = [t for t in (trig.get(key) or []) if isinstance(t, str) and t.strip()]
+            items = trig.get(key, [])
+            if not isinstance(items, list) or not all(isinstance(t, str) and t.strip() for t in items):
+                problems.append(f"triggers.yaml '{key}' must be a list of nonempty strings")
+                continue
             if len(items) < 3:
                 problems.append(f"triggers.yaml needs 3+ '{key}' prompts (has {len(items)})")
     return problems

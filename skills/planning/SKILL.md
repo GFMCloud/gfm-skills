@@ -1,16 +1,15 @@
 ---
 name: planning
-description: Plans a change or build (goal, done-check, assumptions, risks, steps) and stops for a yes. Use for "plan this first", "how should we build X?", specs or slices, or before deleting data or touching access, DNS, mail, money, schemas. Not for multi-session work, plan reviews, interviews, console steps.
+description: Plans changes with evidence, risks, steps and a runnable check. Use for requested plans, specs, consequential choices or risky changes to data, access, money or shared systems. Not for routine authorized work, reviews or interviews.
 metadata:
   status: draft
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Planning
 
-The output is a plan, not the work. **Investigate read-only, write the plan, then hold until the
-user says yes. Nothing in the project or any live system changes before that yes**, except
-a plan file when step 5 calls for one, and the one exception in step 4.
+Investigate read-only. When the user asks for a plan alone, deliver it and stop.
+When implementation is already authorized, continue within that scope. Pause at unresolved
+consequential choices and before risky actions that lack specific approval.
 
 A wrong assumption costs rework or an outage; a needless question costs the user's attention.
 Spend your own effort on reading and checking so that neither happens.
@@ -31,7 +30,7 @@ Say in one line which size this is and why, so the user can overrule it.
   the table: if this goes wrong, does a test tell you, or an alert, a customer or a bill? If not a
   test, it is risky.
 - **Too big for one sitting** (days of work, many items, an end that can't be undone weeks away):
-  say so and hand it to the long-project skill, which sets up work that spans sessions. This skill
+  suggest naming `gfm-skills:long-project`, which sets up work that spans sessions. This skill
   plans what one session can finish, or the first part of something bigger. Steps that each fit one
   session and can run side by side in separate sessions are not too big; they stay here.
 
@@ -123,36 +122,34 @@ Before you show it, check the plan against itself and fix what fails:
 - no value is typed in that the project or environment already defines (paths, limits, names);
 - the unhappy path is covered: what each risky step does if it stops halfway, times out or errors.
 
-## 4. Stop
+## 4. Check authorization
 
-End the turn with the plan and one line asking for a yes or for changes to any answer. Do not
-start implementing in the same turn, even if the plan looks obvious.
-
-One exception: the user said "plan it and then do it" (or "just do it") and the change is trivial or
-standard with no step marked as a gate. Then show the plan and carry it out in the same turn under
-step 6. A risky change, and any gate, still waits for a yes.
+For a plan-only request, ask for approval or changes and leave implementation for later.
+For authorized work, proceed to step 6. A general request to finish does not authorize
+a risky step. Show its exact impact and recovery path, then wait for any missing decision.
+Do not reopen an approval that already covers the exact action and target.
 
 ## 5. Where the plan lives
 
 In the reply. Also save it as `PLAN.md` in the project root (or the path the user names), but only
 when the user asks for a file or someone else will carry it out.
-That file is the only thing you write before the yes. If one already exists, show what you would
+During planning, write only that file. If one already exists, show what you would
 change rather than overwriting it. In an agent's own plan mode, follow this skill inside it and put
 the plan where plan mode asks for it.
 
-## 6. After the yes
+## 6. During implementation
 
 1. Carry out the plan as approved, step by step, running each step's check as you go. If the plan
    came from somewhere else (a `PLAN.md`, a hand-over, another session), first recheck the
    assumptions it marks `checked` and run its baseline: a check you didn't run yourself is
    unchecked.
-2. **If an assumption turns out wrong, or the plan stops matching what you find, stop.**
+2. **Pause when new evidence changes the approved scope, risk or a consequential choice.**
    Say which assumption or step, what you found (with the command and output), and give two or
    three options with your recommendation. Don't swap in another design without saying so: the user
    approved this one, and a silent substitute turns their yes into something they never gave.
 3. If the change turns out bigger than its size (a small change turns out to touch something other
    code or people depend on, or starts deleting data), stop, re-size it and re-plan from step 1.
-4. At every gate, show exactly what is about to happen and wait for a yes to that list.
+4. At each gate, check that the exact action is approved. Ask only for missing approvals.
 5. Before the done-check, read the whole diff against the plan and name, quoting the step, anything
    a step asked for that is missing, done differently from how the step said, or changed when no
    step asked for it.
@@ -178,4 +175,4 @@ the plan where plan mode asks for it.
   write the done-check and stop rule that run will use.
 - Shipping to a live environment and checking it afterwards: the deploy-verify skill. Confirming
   something worked: the proof-of-work skill.
-- The look of a page or screen: the design skill.
+- The look of a page or screen: the `gfm-skills:page-design` skill.

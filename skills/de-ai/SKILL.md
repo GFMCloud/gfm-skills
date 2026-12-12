@@ -1,9 +1,8 @@
 ---
 name: de-ai
-description: Edits prose that reads machine-written (stock phrases, forced threes, staged reveals, inflated claims, decorative formatting) into plain text, keeping every fact and the author's voice. Use when text sounds like AI wrote it. Not for judging authorship, summarising or translating.
+description: Edits prose that sounds machine-written while preserving facts and the author's voice. Use when explicitly named for a plain-language edit. Not for judging authorship, summarising or translating.
 metadata:
-  status: stable
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
+  status: draft
 ---
 
 # De-AI

@@ -12,8 +12,8 @@ folder serves both.
    narrow both descriptions so each names the other in its "Not for" line. Never leave two skills
    competing for the same requests.
 2. Write the evals first (`evals.md`): three requests that should load the skill, three near-misses
-   that use the same words for a different job, and two or three cases with what a good answer must
-   do. Run the cases once without the skill. That baseline is what the skill must beat.
+   that should not, and at least three cases with what a good answer must do. For explicit
+   skills use named positives and include the same requests without names among negatives. Run the cases once without the skill. That baseline is what the skill must beat.
 
 ## The folder
 

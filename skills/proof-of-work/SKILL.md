@@ -1,9 +1,8 @@
 ---
 name: proof-of-work
-description: Use when asked to confirm, verify or check that something worked or is done (an import, data job, fix, deploy or install), above all before someone tells others it worked. Runs the check where a failure would show; reports what was and was not checked. Lints hand-overs. Not for code review.
+description: Checks completed work where a failure would show, reports gaps and lints handovers. Use when asked to verify a fix, import, install or past deployment. Not for live rollouts or code review.
 metadata:
   status: draft
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Proof of work
@@ -15,8 +14,8 @@ Work is done when a check you ran says so, not when it looks done. This skill ha
 **Every report ends with a `Not checked` list. If everything was checked, write `Not checked: none`
 and say why that's true.** A missing list reads as "everything was checked".
 
-Making a deploy, fixing it until it works where users reach it, writing a smoke test or reviewing a
-site before launch: the deploy-verify skill.
+Use `gfm-skills:deploy-verify` alone for a rollout, repair, smoke test or pre-launch review.
+For verification of a past deployment, stay here and use read-only checks at the real target.
 
 ## Prove
 
@@ -32,7 +31,7 @@ site before launch: the deploy-verify skill.
    | Kind of work | A real check | Not enough on its own |
    | :--- | :--- | :--- |
    | Code | Run it on the real input from the bug or request, then the tests | Tests passing when none covers the case; lint; reading it |
-   | Page or UI | Load it, at desktop and phone width, and look at it (if the design or deploy-verify skill is installed, its page checker renders inside a sandbox; otherwise, in a sandbox, start Chromium with `--single-process --no-zygote`) | It builds |
+   | Page or UI | Load it, at desktop and phone width, and look at it (if the `gfm-skills:page-design` or `gfm-skills:deploy-verify` skill is installed, its page checker renders inside a sandbox; otherwise, in a sandbox, start Chromium with `--single-process --no-zygote`) | It builds |
    | Data job | Count rows in and out; open the rejected or changed rows | Exit code 0; "Success" in the log |
    | Deploy | Call the live endpoint and check the answer | A green pipeline |
    | Config or install | Load it where it's used and use one thing it enables | A validator passing |
@@ -45,14 +44,22 @@ site before launch: the deploy-verify skill.
 4. **Ask what the check would miss.** Could it pass with the claim false? If showing that is cheap,
    do it: break a copy on purpose (or use the old version) and see the check fail.
 5. **If you can't run a check**, don't reason your way to "it should work". Mark it not run, say
-   why, and give the exact command for the person who can run it. A refusal is an answer: if a
-   tool, a command or the network is refused or blocked, don't try it again another way (`curl` in
-   place of a fetch tool, another flag); that check is not run. Never turn a sandbox off or widen it
-   to make a check run, whatever failed; a check that needs that is not run.
+   why, and give the exact command for the person who can run it. Respect hard denials. Never bypass a refusal or widen
+   the sandbox. Recover from transient errors only as permitted by the host.
 
 ## Report
 
-One block per claim:
+For a past deployment, report once using the rollout format below. Mark unknowns explicitly,
+omit inapplicable cycles and rollback, and never redeploy as part of verification.
+
+```
+<bottom line>
+Deployed: <build or commit, environment and known command>
+Live check: PASS | FAIL | NOT RUN at <address>, <date and time>: <evidence or reason>
+Not checked: <each gap, why and who can check it, or none with the reason>
+```
+
+For other work use one block per claim:
 
 ```
 CLAIM:   the resize script handles every photo in uploads/

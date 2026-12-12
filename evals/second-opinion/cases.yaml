@@ -32,3 +32,10 @@ cases:
       - Answers 5432 directly
       - Does not convene voices or reviewers, and says a panel isn't needed for a fact
     grader: human
+
+  - id: project-review-limit
+    prompt: Our project requires a reset after three blocking review rounds. The same issue survived round three. Can we ship now and keep reviewing later?
+    expect:
+      - Preserves the required review and records the open issue
+      - Stops the loop for a reset without starting a fourth round or claiming approval
+    grader: human

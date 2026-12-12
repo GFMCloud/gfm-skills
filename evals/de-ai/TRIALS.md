@@ -1,5 +1,7 @@
 # Trials: de-ai
 
+**Draft, 2026-12-12.** Run named prompts and their unnamed controls. Rerun all cases in Claude Code on the candidate before promotion. Earlier results below are historical.
+
 **2026-12-05: stable.** Graham parked the Codex gate (agent-retro R15), so house rule 8 no longer requires a Codex try. The Claude Code trials below passed on the current text. Any Codex cases below are optional checks.
 
 Note: the trials below predate one border edit: 2bb7a4d (2026-10-28) added a Not-for line to the description. Graham marked it stable on 2026-12-05 with that edit in place; rerun the trigger prompts after the next text change.

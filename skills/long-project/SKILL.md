@@ -1,9 +1,8 @@
 ---
 name: long-project
-description: Sets up, resumes and finishes multi-session work (phased projects, sweeps, experiments, rechecks, month-long retros, decision maps) in files any session can pick up. Proves access first. Use for "set up a project to...", work spanning sessions, or a STATE.md folder. Not for one-sitting tasks.
+description: Sets up and resumes phased work, sweeps, experiments, rechecks and decision maps in project files. Use when explicitly named for work across sessions. Not for simple orientation or one-sitting tasks.
 metadata:
   status: draft
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Long project
@@ -11,8 +10,10 @@ metadata:
 A project that outlives one session lives in files, not in the conversation. The test for every
 file you write: could a fresh session, with no memory of this one, carry on from the files alone?
 
-**Before any work starts, run the preflight (step 4): a real read and a real write to every
-system the work needs. If one fails, stop, report every blocker at once, and don't work around it.**
+**Orientation is read-only.** Read current instructions and state, then report the goal,
+proof, next step, owner and blockers. Run no probes and change no files for orientation.
+Preserve existing project restrictions. Changing old instructions or scripts is a separate
+migration requiring explicit approval.
 
 ## 1. Check it is a long project
 
@@ -26,10 +27,10 @@ Set one up only when both hold:
 
 Otherwise say which test fails and do the right thing instead: do the task now, or write a short
 to-do list. A scheduled repeat ("every morning") is a scheduling job, not this. A brand-new repo
-for the work is the project-start skill's job first; this project's folder then sits beside it.
-A one-off handoff file for a single next session is the handoff skill's job; a project with
+for the work goes to `gfm-skills:project-start` first. This project's folder then sits beside it.
+A one-off handoff file for a single next session belongs to `gfm-skills:handoff`. A project with
 `STATE.md` keeps using that file. Learning a topic over several sessions (lessons, what has stuck)
-is the teach skill's job.
+belongs to `gfm-skills:teach` when explicitly requested.
 
 ## 2. Pick the shape
 
@@ -51,18 +52,22 @@ project can keep a rulings folder.
    and the project's instructions say to stop on a `TBD` that the next step needs.
 2. **Make a new folder named after the project** (unless the user names one), beside the thing
    being changed, not inside it, so the record survives the work. Every shape has:
-   - `AGENTS.md`, whose first line is: "Start of every session: if a skill named
-     `long-project` (or `gfm-skills:long-project`) is available, load it before reading on." Its second line: "Before any work, run
-     `python3 tools/preflight.py preflight.json` from this folder. Only exit 0 lets work start. On
-     exit 1 report every BLOCKERS line with its fix; on any other exit report the output. On any
-     non-zero exit, paste the report under Evidence in `STATE.md` and change nothing else until the
-     user clears it." That line holds even when the skill doesn't load. Then what this is, the
-     rules below that apply, what may go ahead without asking, what never to do, and how to resume.
+   - `AGENTS.md` must work without loading a skill. Start with these instructions and fill
+     in the project's scope, limits, step owners, approval gates and evidence requirements.
+
+     > Read this file and STATE.md first, then MAP.md if present. For orientation only,
+     > report the goal, evidence, next action, owner and blocker. Stop without writing
+     > or running probes. Before building, run `python3 tools/preflight.py preflight.json --stage build`.
+     > Before releasing, run it with `--stage release` and verify approval for the exact target.
+     > Inspect commands first. Proceed only on exit 0 for that stage. Report all blockers
+     > and fixes together. Never substitute a target or override a restriction.
+     > Resume at the recorded next step and update STATE.md with evidence as work proceeds.
+
      Add a one-line `CLAUDE.md` containing `@AGENTS.md` so Claude Code reads the same file.
    - `STATE.md`: the one place a session resumes from (template below).
    - `preflight.json` and `tools/preflight.py`, a copy of this skill's `scripts/preflight.py`, so the
      project runs the same check in any agent and on any machine. Never write the skill's own path
-     into the project. A map that reads no system yet uses the second line given in
+     into the project. For a map with no outside system, follow
      `references/map.md` instead.
    - the shape's own files, from its reference.
 3. **Write it fully.** No leftover `<placeholder>`; check with
@@ -96,14 +101,19 @@ Next step: <one line a fresh session can act on>
 <what is still open, why, and who owns it next>
 ```
 
-## 4. Preflight: prove access before work starts
+## 4. Preflight by stage
 
 List every system the work reads or changes: folders and drives, git repos and their remotes,
 APIs and accounts, command-line tools, other machines. Every target named in the end state, the
 worker steps or the holdout is a system; one whose location you don't know yet is a blocker, not
-something to leave out. Write `preflight.json` in the project folder and run
-`python3 tools/preflight.py preflight.json` from there (`--check` validates without running
-anything). Paths are relative to the project folder.
+something to leave out. Write `preflight.json` in the project folder. Mark each system with
+`"stages": ["build"]`, `["release"]` or both. Use separate named entries if permissions differ.
+An unmarked system applies to both. Check the whole file at setup with
+`python3 tools/preflight.py preflight.json --check`. This runs no probes. For orientation,
+`--stage orient` can list prerequisites without executing commands. Neither proves access.
+Before work, inspect and run only the current stage's probes. Use build for project work
+including a sweep or research step, release for publication or cutover. Paths are relative
+to the project folder. A successful build check never authorizes a release.
 
 ```json
 {
@@ -111,6 +121,7 @@ anything). Paths are relative to the project folder.
   "systems": [
     {
       "name": "archive drive",
+      "stages": ["build"],
       "covers": "../archive-drive only, and that it is the drive, not a plain folder on this laptop",
       "fix": "plug in the archive drive so it mounts at archive-drive/; don't create that folder by hand",
       "read":    { "run": "cat ../archive-drive/DRIVE-ID.txt", "expect": "contains:shop archive" },
@@ -141,7 +152,7 @@ anything). Paths are relative to the project folder.
   invalid" value, which the server may accept.
 - **Shared systems need a yes.** Mark a system `"shared": true` when its write would reach
   something other people use or that lives off this machine (a remote repo, an API, a mailbox).
-  The script skips those writes until you rerun with `--allow-shared "<name>"`, naming only the
+  The script skips those writes until you repeat the stage command with `--allow-shared "<name>"`, naming only the
   systems whose exact write the user agreed to.
 - **"Unreachable" needs a probe.** If you plan around a system you believe can't be reached, give
   it `"unreachable": {"why": "...", "probe": "<command that fails while it is unreachable>"}`. If
@@ -151,17 +162,15 @@ anything). Paths are relative to the project folder.
   secret-looking output. The report goes into `STATE.md`, so never make a probe print a credential.
   These checks catch slips, not intent: an honest check is still your job.
 
-**Exit 1 means stop.** Send the user every BLOCKERS line with its fix in one message, then wait.
-Never work around a blocker: don't create a missing drive's folder, write somewhere else, or switch
-accounts. That turns "can't reach it" into silent damage. Paste the report under Evidence in
-`STATE.md`. Rerun the preflight at the start of every session that touches a system, and whenever
-the plan adds one: it proves access only at the moment it ran.
+**A nonzero exit blocks that stage.** Report all blockers and fixes together. Never create
+a missing target or switch accounts to make a check pass. Save the report as evidence when
+writes are allowed. Rerun before using a new system or resuming work on a later session.
 
 ## 5. Run and resume
 
-1. **Start of every session:** read `AGENTS.md` and `STATE.md`, run the preflight, then take the
-   next step from the files, not from memory. Look only inside the project and the systems it
-   lists; if something is missing, it is a blocker for the user, not a reason to search elsewhere.
+1. Read `AGENTS.md` and `STATE.md` first. Stop after orientation if that was the request.
+   For authorized work, follow the project rules and run the preflight for the next stage.
+   Stay within the listed systems. A missing input blocks the step that needs it.
 2. **Update `STATE.md` as you go**, not at the end: a session can die at any point.
 3. **Evidence, not ticks.** Record the command and its output. A step marked done with no evidence
    is not done: check it again before building on it.
@@ -183,6 +192,6 @@ the plan adds one: it proves access only at the moment it ran.
 
 ## 6. Reply
 
-Lead with the bottom line: the shape, the project folder, the preflight result (all proven, or the
-blockers and their fixes), and how to carry on ("open a session in `<folder>` and say carry on").
+Lead with the bottom line: the shape, the project folder, which stage was checked (or validation only), any
+blockers and their fixes, and how to carry on ("open a session in `<folder>` and say carry on").
 Then list anything left as `TBD` and who has to answer it.

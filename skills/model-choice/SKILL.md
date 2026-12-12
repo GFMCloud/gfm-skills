@@ -1,10 +1,9 @@
 ---
 name: model-choice
-description: Use when asked which model or effort fits a task, subagent or project, whether a job is worth a multi-agent workflow, to run bulk work on a local model (Ollama) so data stays local, or to have a strong model plan for a cheaper one, in Claude Code or Codex. Not for app code or second opinions.
+description: Recommends model and effort for a task or agent, splits work across models and tests local offload. Use when explicitly named for model selection in Claude Code or Codex. Not for application code or independent reviews.
 compatibility: Model facts live in references/models.md with the date they were checked; rechecking them needs web access. Local offload needs a local model server (Ollama, LM Studio or llama.cpp) and Python 3.9 or later.
 metadata:
   status: draft
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Model choice
@@ -45,8 +44,8 @@ a list or a whole project: breakdown) and say which in one line. Don't stop to a
 - **Which models:** only recommend a model the user can reach. Your own context often lists the
   current models of the agent you run in; that counts as today's source for names. Otherwise read
   `references/models.md`.
-- **Is the list fresh:** if `references/models.md` was checked more than 30 days ago, or your
-  context names a model it doesn't list, recheck before naming a model: use the `research` skill if
+- **Is the list fresh:** if the relevant section of `references/models.md` is over 30 days old, or your
+  context names a model it doesn't list, recheck before naming a model: use `gfm-skills:research` if
   installed, or fetch the vendor pages the file lists. With no web access, use the file and write
   "facts as of <its date>, not rechecked" in the block.
 - Prices and limits: quote them only with their date and source.
@@ -147,7 +146,7 @@ unchanged before rewriting anything. If a stronger model doesn't help, the promp
   `long-project` skill. The split here only adds who runs which part.
 - Whether work is done, including a split's executed plan: the `proof-of-work` skill. The split
   adds only the follow-up plan (`references/split.md` step 7).
-- News about a model ("is X out yet?", "what changed in Y?"): the `research` skill.
+- News about a model ("is X out yet?", "what changed in Y?"): `gfm-skills:research`.
 - Whether a tool, model pack or local runner someone shared is worth adopting: the `intake` skill.
 - Writing the workflow script or prompt itself once a workflow is the pick: the user's agent's own
   workflow tooling. This skill only decides whether a workflow is worth it.

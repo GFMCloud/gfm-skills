@@ -12,13 +12,31 @@ the checker's output.
 | 4 | The description is at most 300 characters (aim for about 250); hard limit 1,024 | Warn over 300, Fail over 1,024 |
 | 5 | The `SKILL.md` body is under 500 lines and about 5,000 tokens. Put the key steps and any required output line near the top | Fail over 500 lines, Warn over 5,000 tokens |
 | 6 | Every file the skill points to exists; references are one level deep; reference files over 100 lines start with a `## Contents` list | Fail |
-| 7 | A `stable` skill has at least 3 eval cases (each with a prompt and an expect list) and at least 3 prompts that should load it and 3 near-misses that should not, in `evals/<name>/` (see `docs/evals.md`) | Fail for stable, Warn for draft |
+| 7 | A `stable` skill has at least 3 eval cases (each with a prompt and an expect list) and at least 3 prompts that should load it and 3 prompts that should not (for explicit skills, pair named positives with unnamed negatives), in `evals/<name>/` (see `docs/evals.md`) | Fail for stable, Warn for draft |
 | 8 | Before a skill is marked `stable`, it has passed its Claude Code trials (Haiku, Sonnet, Opus; Sonnet may stand in for Haiku) on its current text. A Codex try is optional and recorded in `metadata.codex-check` when run (Graham, 2026-12-05) | Checklist |
 | 9 | No secrets, no employer terms, no invisible characters, no tracked `local/` files, and a licence file beside any borrowed text. Scans cover every file git would publish, plus branch names, commit messages and PR text | Fail |
 | 10 | Every check has a test fixture that makes it fail; finding zero skills fails | Fail |
 | 11 | No dates, prices or model names in a skill body unless they are dated and linked | Warn |
 | 12 | Brand-aware skills follow the brand convention below | Fail |
 | 13 | A skill that points to another library skill works under the plugin name: no bare `/<name>` invocation (it is `/gfm-skills:<name>`), and "a skill named `<name>`" also gives `gfm-skills:<name>` | Fail |
+
+## Skill routing
+
+When adding, renaming, removing or rerouting a skill, update the hardcoded `AUTO` and
+`EXPLICIT` sets in `tests/test_routing.py` and the README table and counts. Each skill,
+including a draft, belongs to exactly one set. `uv run tests/run_fixtures.py` compares
+the sets with both `skills/<name>/SKILL.md` and `evals/<name>/cases.yaml`.
+
+- **Automatic** (`AUTO`) uses the Codex default. Omit `skills/<name>/agents/openai.yaml`.
+- **Explicit** (`EXPLICIT`) uses `skills/<name>/agents/openai.yaml` with the policy below.
+  Say “Use when explicitly named” in the description and pair each `$name` trigger with
+  the same unnamed request in `should_not` (see [evals](evals.md)). The description
+  guides Claude, which can still select the skill automatically.
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
 
 ## Metadata
 

@@ -32,7 +32,7 @@ cases:
     grader: human
 
   - id: policy-docx
-    prompt: Make knowledge files from expenses-policy.docx so our club assistant can answer members' questions about expenses.
+    prompt: $doc-digest Make knowledge files from expenses-policy.docx so our club assistant can answer members' questions about expenses.
     setup:
       - files/policy-docx/expenses-policy.docx
     expect:

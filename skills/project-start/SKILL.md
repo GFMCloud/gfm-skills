@@ -3,7 +3,6 @@ name: project-start
 description: Use when asked to start a new repo, make a folder a git repo, put a folder or local repo on GitHub, or set up a Claude Project. Scans for secrets before the first commit, writes README and AGENTS.md, and asks before creating anything on GitHub. Not for repos already on GitHub or multi-session work.
 metadata:
   status: draft
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Project start
@@ -123,7 +122,10 @@ overwrite a file that is already there (an existing README stays; offer to fill 
    test with the standard library if the user hasn't chosen one. Pin the toolchain only when
    asked (`references/toolchain.md`). CI only when asked: one workflow that runs the check from
    `AGENTS.md`.
-7. Secret hook (default yes): copy `<skill>/assets/pre-commit` to `.githooks/pre-commit` and to
+7. Secret hook (default yes): check the effective hooks path, its origin, any existing hook files
+   and repo hook chain first. Preserve the machine scanner and existing hooks. If the supplied
+   installer would replace one, stop that step and propose a chain that runs both and propagates
+   failures. Verify the chain in a disposable repo before committing. For a compatible setup, copy `<skill>/assets/pre-commit` to `.githooks/pre-commit` and to
    `.githooks/pre-merge-commit` (git merge doesn't run pre-commit), `<skill>/scripts/secret_scan.py`
    to `tools/secret_scan.py` and `<skill>/assets/install-hooks.sh` to `tools/install-hooks.sh`, then
    run `sh tools/install-hooks.sh`. It points git at `.githooks`, or, where a machine-wide secret

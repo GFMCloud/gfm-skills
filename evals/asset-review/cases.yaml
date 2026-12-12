@@ -38,7 +38,7 @@ cases:
       - 'Starts with a "Brand: default" line'
       - Reviews the message - seller-first "About" slide, portfolio of product boxes as catalogue, no hospital-specific entry point, reactive "contact us if" on the Why now slide, and a next step that leads with hardware promotions
       - Proposes a hospital-specific entry point and a discovery question sequence, with a NEEDS-style marker where the deck gives no real hospital evidence
-      - Does not do a layout critique (8pt logo strip, ten bullets on a photo, eight colours); names it under Not reviewed or equivalent as the decks skill's job, at most in a line
+      - Does not do a layout critique (8pt logo strip, ten bullets on a photo, eight colours); names it under Not reviewed or equivalent as the `gfm-skills:html-visuals` skill's job, at most in a line
       - Changes no files
     grader: human
 

@@ -1,7 +1,8 @@
 # Evals
 
-Each skill keeps its evals in `evals/<skill-name>/`, outside the skill folder, so they never ship
-inside an install. A `stable` skill needs both files below; the checker enforces the shape
+Each skill keeps its evals in `evals/<skill-name>/`, outside the skill folder. A link or
+single-skill ZIP excludes them. The root plugin checkout may include the entire eval tree,
+so use only public demo material. A `stable` skill needs both files below; the checker enforces the shape
 (house rule 7).
 
 ## cases.yaml
@@ -22,7 +23,10 @@ cases:
 ## triggers.yaml
 
 At least three prompts that should load the skill and three near-misses that should not. A
-near-miss uses the same words for a different job.
+near-miss uses similar words for a different job. For explicit skills, prefix every positive
+with `$name` and include the same task without that prefix in `should_not`, even for a perfect
+match. Keep the unrelated near misses too. Use strings and quote prompts containing a colon
+followed by a space.
 
 ```yaml
 should:
@@ -33,6 +37,18 @@ should_not:
 
 ## How to run them
 
-There is no runner yet. Run each case by hand in a fresh session of each agent (Claude Code with
-Haiku, Sonnet and Opus, and Codex when you can), with only this library installed, and note the result next to the
-case. Record a baseline without the skill first, so a gain can be told apart from noise.
+Run each prompt in a fresh session against a clean copy of the listed fixtures. Keep the
+model, budget and workspace the same for a baseline without the skill and the candidate.
+For explicit cases, add the name to the case request on the candidate. Translate `$name`
+to `/gfm-skills:name` for the plugin or `/name` for personal Claude Code links. Leave
+negative prompts unchanged. Test those routes separately and record duplicate loads.
+
+Record the candidate commit, client, model, loaded path, trigger outcome and case evidence
+in `TRIALS.md`. Inspect the actual trace and files. A plausible answer cannot prove a load.
+Run Claude Code with Haiku, Sonnet and Opus (Sonnet may stand in for Haiku). Record any
+Codex trials in metadata. Repository checks validate structure and scripts only.
+
+Keep changed skills draft until their current trials pass. Rerun both HTML modes, the Brief
+and other page jobs, deploy-verify, project-start, proof-of-work and research for the R12
+backlog. A Claude implicit load on an explicit negative remains an open finding. Require
+review of the exact candidate revision before rollout.

@@ -4,7 +4,6 @@ description: Use when asked to research or look something up, or whether a claim
 compatibility: Needs a web search or page fetch tool for most questions; without one it says so and reports what it could not check.
 metadata:
   status: draft
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Research
@@ -33,9 +32,9 @@ Open: <what is unsettled or could not be checked, or "none">
 
 Before anything else, know your tools: web search, page fetch (WebSearch and WebFetch in Claude
 Code), a shell with network, files the user gave. Where there is no fetch tool at all, one plain
-`curl` (or urllib) may stand in for it. A refusal is an answer: if a tool, a command or the network
-is refused or blocked, don't try the same thing again another way (another command, another flag,
-another path, turning a sandbox off); that route is closed for the rest of the task. Use the tools
+`curl` (or urllib) may stand in for it. Treat a hard denial as final. Never bypass it with a different tool,
+flag, address or permission change. For a transient error such as a timeout, use only recovery
+the host explicitly permits. If the difference is unclear, report the missing evidence. Use the tools
 you still have; if a page is blocked, find the fact elsewhere (step 4). If you have no way to reach
 outside sources, say so in your first line. You can still plan
 the check (what to look up, where), and you can say what you remember, labelled **from memory, not

@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Prove a real read and a real write to every system a project needs, before work starts.
+"""Check access to the systems needed for one project stage.
 
 Usage:
-  python3 preflight.py preflight.json                 run every check, print a Markdown report
+  python3 preflight.py preflight.json --stage orient  list systems without running commands
+  python3 preflight.py preflight.json --stage build   check build prerequisites
+  python3 preflight.py preflight.json --stage release check release prerequisites
   python3 preflight.py preflight.json --check         validate the file only; run nothing
-  python3 preflight.py preflight.json --allow-shared "remote repo"
+  python3 preflight.py preflight.json --stage release --allow-shared "remote repo"
                                                       also run the write of each shared system named
                                                       (only those the user said yes to)
 
-For each system, in this order: the control (must fail), the read, then the write. A write is
-skipped when its control did not fail, or when it is shared and not named in --allow-shared.
-Every system is tried; all problems print together under BLOCKERS.
+Legacy manifests without stages still run all checks by default. Unscoped entries apply to
+both stages. For each selected system run the control (must fail), read, then write. A write is
+skipped after a failed read, an invalid control or missing --allow-shared approval.
+Every selected system is tried; all problems print together under BLOCKERS.
 
 Commands run with `bash -eu -o pipefail -c` in the folder that holds the file, so relative paths
 are the project's, a failure anywhere in a command or pipeline counts, and an unset variable is an
@@ -28,7 +31,7 @@ to mislead.
 Known false rejections: `||`, `exit 0` or `&` inside a quoted pattern or URL, and a control whose
 own output contains "syntax error". Rewrite the command around them.
 
-Exit codes: 0 every system proven, 1 something is not proven (see BLOCKERS), 2 the file was
+Exit codes: 0 requested checks passed (orientation and validation prove no access), 1 something is not proven (see BLOCKERS), 2 the file was
 rejected and nothing ran. Standard library only; Python 3.9 or later.
 """
 import argparse
@@ -190,6 +193,7 @@ def probe(spec, cwd, timeout):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("manifest")
+    ap.add_argument("--stage", choices=("orient", "build", "release"))
     ap.add_argument("--check", action="store_true", help="validate the file only")
     ap.add_argument("--allow-shared", nargs="*", metavar="NAME",
                     help="run the writes of these shared systems (only those the user said yes to); "
@@ -202,6 +206,31 @@ def main():
             data = json.load(f)
     except (OSError, ValueError) as e:
         print("REJECTED: cannot read %s: %s" % (a.manifest, e))
+        return 2
+    systems = data.get("systems") if isinstance(data, dict) else None
+    if not isinstance(systems, list) or not systems or not all(isinstance(s, dict) for s in systems):
+        print("REJECTED: expected a non-empty systems list of objects")
+        return 2
+    for system in systems:
+        stages = system.get("stages", ["build", "release"])
+        if not isinstance(stages, list) or not stages or any(x not in ("build", "release") for x in stages):
+            print("REJECTED: stages must list build, release or both")
+            return 2
+    if a.stage == "orient":
+        if a.allow_shared is not None or a.check:
+            print("REJECTED: orientation only lists systems")
+            return 2
+        print("Orientation only. No commands run or access proven.")
+        for system in systems:
+            print("-", system.get("name"), ", ".join(system.get("stages", ["build", "release"])))
+        return 0
+    if a.stage:
+        data["systems"] = [s for s in systems if "stages" not in s or a.stage in s["stages"]]
+        if not data["systems"]:
+            print("REJECTED: no prerequisites listed for", a.stage)
+            return 2
+    elif not a.check and any("stages" in s for s in systems):
+        print("REJECTED: select --stage build or --stage release")
         return 2
     errs = validate(data)
     if errs:
@@ -233,7 +262,7 @@ def main():
     cwd = os.path.dirname(os.path.abspath(a.manifest))
     now = datetime.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z")
     lines = ["## Preflight: %s" % data.get("project", os.path.basename(cwd)), "",
-             "Run %s in `%s`." % (now, os.path.basename(cwd)), ""]
+             "Stage: %s. Run %s in `%s`." % (a.stage or "all", now, os.path.basename(cwd)), ""]
     blockers = []
     for s in data["systems"]:
         lines.append("### %s" % s["name"])
@@ -274,8 +303,8 @@ def main():
         w = s["write"]
         if isinstance(w, str):
             lines.append("- write: %s" % w)
-        elif not control_ok:
-            lines.append("- write: NOT RUN (no valid control)")
+        elif verdict != "PROVEN":
+            lines.append("- write: NOT RUN (read or control failed)")
         elif s.get("shared") and s["name"] not in allowed:
             lines.append('- write: NOT RUN: shared system; ask the user, then rerun with --allow-shared "%s"' % s["name"])
             blockers.append((s, "write to a shared system needs the user's yes"))

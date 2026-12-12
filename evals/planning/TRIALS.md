@@ -1,5 +1,7 @@
 # Trials: planning
 
+**Draft, 2026-12-12.** Rerun automatic routing prompts. Rerun all cases in Claude Code on the candidate before promotion. Earlier results below are historical.
+
 **2026-12-05: still draft.** A Codex try is no longer required (house rule 8, Graham, agent-retro R15). Open before `stable`: Claude Code trials still marked draft.
 
 House rule 8: tried in Claude Code (Haiku, Sonnet, Opus) before `stable`; a Codex try is optional since 2026-12-05.

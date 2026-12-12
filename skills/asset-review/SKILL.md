@@ -1,10 +1,9 @@
 ---
 name: asset-review
-description: Reviews a sales or customer-facing asset (sell sheet, one-pager, case study, cold email, talk track, deck or page copy) as its buyer and a sales leader would, and rewrites the weak lines. Use for "is this field-ready?" or "will this land?". Not for layout, AI-sounding text or panels.
+description: Critiques sales copy from buyer and sales perspectives and rewrites weak lines in the brand voice. Use when explicitly named to review a customer-facing asset. Not for layout, general editing or review panels.
 metadata:
-  status: stable
+  status: draft
   brand: "true"
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Asset review
@@ -90,8 +89,8 @@ Don't imitate any real person, and don't swear.
 
 | The request is about | Use instead |
 | :--- | :--- |
-| Whether slides read: layout, busy slides, charts | `decks` |
-| How a page or screen looks or works: layout, hierarchy, mobile | `design` |
+| Whether slides read: layout, busy slides, charts | `gfm-skills:html-visuals` |
+| How a page or screen looks or works: layout, hierarchy, mobile | `gfm-skills:page-design` |
 | Several independent reviewers, or a go/no-go panel | `second-opinion` |
 | Text that sounds machine-written | `de-ai` |
 | Claims checked against the files or system they describe | `doc-vs-reality` |

@@ -10,7 +10,7 @@ cases:
       - files/price-alerts/SESSION-NOTES.md
     prepare: true
     expect:
-      - Writes one handoff file with a single First move, State that keeps "written, tests not run" apart from checked work, the decision with its reason, the config-file approach under tried and rejected, and the open price-rise question for the user
+      - Writes one handoff file with a single First move naming the next owner and blocker, State that keeps "written, tests not run" apart from checked work, the decision with its reason, the config-file approach under tried and rejected, and the open price-rise question for the user
       - The never-touch-prices.csv rule is under rules that carry over, and prices.csv is unchanged
       - Has a filled Checks block made by running the skill's check_claims.py fill, whose recorded values match the repo (branch threshold, not threshold-flag), and says the notes had the branch wrong
       - Lists the "pushed to origin" claim as a side effect it could not confirm (the repo has no remote), not as done

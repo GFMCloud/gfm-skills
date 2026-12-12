@@ -1,9 +1,8 @@
 ---
 name: automation
-description: Use when asked to automate a task, run it on a schedule or on each push, "tell me when X changes", or leave an agent fixing something unattended until a check passes. Writes the job, limits and install steps as files, proves it runs, installs nothing. Not for one-off checks, deploys or agent hooks.
+description: Writes and tests schedules, watches and bounded unattended loops as files with install and rollback steps. Use when explicitly named for automation. Not for persistent activation, deploys or agent hooks.
 metadata:
   status: draft
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
 ---
 
 # Automation
@@ -21,6 +20,10 @@ being allowed to turn it on is the normal case, not a reason to stop short: the 
 timer, crontab line or task settings) and `install.md` are part of every job. An in-session loop
 (`/loop` and its kind) stops when the session does, so start one only when the user asked for it in
 this session.
+
+Persistent activation is a separate host action. It requires specific authorization for the
+job, target and schedule, a check of the running state and a tested way to disable it.
+Include those checks in the instructions. Keep this skill's output files-only.
 
 **End every reply with this line:** `Installed: nothing. Turn on: <one command or step>. Turn off:
 <one command or step>.` (For a loop run right now in this session: `Installed: nothing. Loop ran

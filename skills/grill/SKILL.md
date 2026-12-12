@@ -1,9 +1,8 @@
 ---
 name: grill
-description: Interviews the user in rounds until every decision in a design or idea is settled, each question with a recommended answer. Use before planning, for "grill me on this", "interview me hard" or "stress-test my thinking". Not for writing plans or independent reviews.
+description: Interviews the user in rounds and records settled decisions. Use when explicitly named for an interview about an idea or design. Not for an ordinary blocking question, independent review or writing plans.
 metadata:
-  status: stable
-  codex-check: "not run; optional since 2026-12-05 (house rule 8)"
+  status: draft
 ---
 
 # Grill

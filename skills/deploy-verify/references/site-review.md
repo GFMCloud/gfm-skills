@@ -2,7 +2,7 @@
 
 "Is the site ready?" is a question about the site as visitors get it: the deployed address, not
 the source folder. This review finds what is broken or missing. How the pages look and read is the
-design skill's job; mention a design problem you notice, but don't grade it here.
+`gfm-skills:page-design` skill's job; mention a design problem you notice, but don't grade it here.
 
 ## 1. Run the checks
 
