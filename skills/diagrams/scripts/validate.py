@@ -14,6 +14,7 @@ asked for and not written, that is a FAIL, never a skip.
 
 Standard library only (playwright only for --shots). Exit code 1 on any FAIL.
 """
+import os
 import pathlib
 import re
 import sys
@@ -94,19 +95,33 @@ def cross_refs(raw):
 
 
 # Some agent sandboxes (on macOS among others) stop Chromium's helper processes from starting.
-# Running it as one process avoids that, so try the normal launch first and then that.
+# Running it as one process avoids that. Inside a known sandbox use that first: there a normal
+# launch crashes Chromium, and macOS shows a crash report each time.
 SAFE_ARGS = ["--single-process", "--no-zygote"]
+SANDBOXED = bool(os.environ.get("SANDBOX_RUNTIME") or os.environ.get("CODEX_SANDBOX"))
 
 
 def launch(pw):
+    first_args, then_args = (SAFE_ARGS, []) if SANDBOXED else ([], SAFE_ARGS)
     try:
-        return pw.chromium.launch()
+        return pw.chromium.launch(args=first_args)
     except Exception as first:
         if "Executable doesn't exist" in str(first):
             raise RuntimeError("playwright's Chromium is missing or doesn't match this playwright version; "
                                "install it with: python3 -m playwright install chromium "
                                "(use the same Python that runs this script)") from None
-        return pw.chromium.launch(args=SAFE_ARGS)
+        return pw.chromium.launch(args=then_args)
+
+
+def close(browser):
+    """Close the pages, then the browser: as one process, Chromium often crashes if a page is still open."""
+    try:
+        for context in browser.contexts:
+            for page in context.pages:
+                page.close()
+        browser.close()
+    except Exception:
+        pass  # already gone; the work is done
 
 
 def shots(path):
@@ -122,17 +137,19 @@ def shots(path):
     try:
         with sync_playwright() as pw:
             b = launch(pw)
-            page = b.new_page(viewport={"width": 1560, "height": 900})
-            page.goto(p.resolve().as_uri())
-            page.wait_for_timeout(500)
-            page.screenshot(path=str(pngs[0]))
-            page.evaluate("document.documentElement.classList.add('dark')")
-            chip = page.query_selector('.chip[data-flow]:not([data-flow="all"])')
-            if chip:
-                chip.click()
-                page.wait_for_timeout(400)
-            page.screenshot(path=str(pngs[1]))
-            b.close()
+            try:
+                page = b.new_page(viewport={"width": 1560, "height": 900})
+                page.goto(p.resolve().as_uri())
+                page.wait_for_timeout(500)
+                page.screenshot(path=str(pngs[0]))
+                page.evaluate("document.documentElement.classList.add('dark')")
+                chip = page.query_selector('.chip[data-flow]:not([data-flow="all"])')
+                if chip:
+                    chip.click()
+                    page.wait_for_timeout(400)
+                page.screenshot(path=str(pngs[1]))
+            finally:
+                close(b)
     except Exception as e:
         return [f"--shots asked for but the capture failed: {type(e).__name__}: {str(e).splitlines()[0] if str(e) else ''}"]
     missing = [str(x) for x in pngs if not x.is_file() or x.stat().st_size == 0]

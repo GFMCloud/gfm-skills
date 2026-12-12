@@ -99,7 +99,7 @@ python3 <skill>/scripts/check_scrollback.py <page.html> --shots
 `--shots` needs playwright; without it try
 `uv run --with playwright python <skill>/scripts/check_scrollback.py <page.html> --shots`. The
 checker aborts every HTTP request that is not the page's own files (so the web font is not fetched)
-and falls back to Chromium's `--single-process --no-zygote` flags
+and uses Chromium's `--single-process --no-zygote` flags
 inside a sandbox; never turn a sandbox off to run it. If the render can't run, say the visual check
 did not run.
 
