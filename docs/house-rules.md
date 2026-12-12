@@ -20,6 +20,24 @@ the checker's output.
 | 12 | Brand-aware skills follow the brand convention below | Fail |
 | 13 | A skill that points to another library skill works under the plugin name: no bare `/<name>` invocation (it is `/gfm-skills:<name>`), and "a skill named `<name>`" also gives `gfm-skills:<name>` | Fail |
 
+## Skill routing
+
+When adding, renaming, removing or rerouting a skill, update the hardcoded `AUTO` and
+`EXPLICIT` sets in `tests/test_routing.py` and the README table and counts. Each skill,
+including a draft, belongs to exactly one set. `uv run tests/run_fixtures.py` compares
+the sets with both `skills/<name>/SKILL.md` and `evals/<name>/cases.yaml`.
+
+- **Automatic** (`AUTO`) uses the Codex default. Omit `skills/<name>/agents/openai.yaml`.
+- **Explicit** (`EXPLICIT`) uses `skills/<name>/agents/openai.yaml` with the policy below.
+  Say “Use when explicitly named” in the description and pair each `$name` trigger with
+  the same unnamed request in `should_not` (see [evals](evals.md)). The description
+  guides Claude, which can still select the skill automatically.
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
+
 ## Metadata
 
 Use `metadata` for house fields. Values are strings.
