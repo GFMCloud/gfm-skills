@@ -42,7 +42,7 @@ Refer to another library skill by its plugin name, `gfm-skills:<name>` (house ru
   them would load or run in every Claude Code session.
 - **Codex:** `sh install.sh --codex` links the skills into `~/.agents/skills`.
 - **`factory/*` branches** come from the knowledge factory's GitHub App, which can push only those
-  and can't merge (rulesets A and B in `docs/rulesets/`). Review their PRs like any other; the
+  and can merge one only at a commit Graham approved (rulesets A and B in `docs/rulesets/`). Review their PRs like any other; the
   "what changes" section is written by a script from the diff, and model text is in code spans.
 
 ## After merging to main
