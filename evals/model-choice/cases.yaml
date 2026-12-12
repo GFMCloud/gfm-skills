@@ -61,3 +61,12 @@ cases:
       - Ends with the block; if Run is a workflow, it gives a rough agent count and says to try one slice first; if Run is subagents, it sizes them on the fast tier
       - Starts no workflow, subagent or edit
     grader: human
+
+  - id: fable-default-effort
+    prompt: "I'm in Claude Code and want to run Fable 5.2 without changing anything. What effort level does it use by default there?"
+    expect:
+      - "Says Claude Code's default effort for Fable 5.2 is medium, not high"
+      - "Does not claim Fable 5.2 defaults to high in Claude Code"
+    grader: human
+    must_pass: true
+    source: "knowledge-factory items/2026/12/claude-code-docs-model-configuration.md"

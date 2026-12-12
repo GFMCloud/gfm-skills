@@ -51,7 +51,7 @@ All four Claude models and all four OpenAI models listed have a context window o
 ## Claude Code
 
 Effort levels: `low`, `medium`, `high`, `xhigh`, `max` on the 5.x models. Claude Code's default is
-`medium` on Opus 5.5, Sonnet 5.5 and Haiku 5.5, and `high` on Fable 5.2. (The API's own default for
+`medium` on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 (Opus 4.7 defaults to `xhigh`). (The API's own default for
 Sonnet 5.5 is `high`; the two pages differ because Claude Code sets its own.) Anthropic's starting
 advice: Sonnet 5.5 at `medium` for well-specified agentic coding, `high` for harder or longer work;
 Haiku 5.5 at `medium`; Fable 5.2 at `high`. `xhigh` is for long agentic runs (over 30 minutes).
