@@ -1,6 +1,6 @@
 ---
 name: page-design
-description: Designs, redesigns and critiques pages, screens and forms, and builds readable Brief pages. Use when explicitly named for UI work or a report, comparison or decision page. Not for slide decks, system maps or standalone charts.
+description: Designs, redesigns and critiques pages, screens and forms, and builds readable Brief pages. Use when explicitly named for UI work or a report, comparison or decision page. Not for slide decks, system maps, standalone charts or standalone animations.
 metadata:
   status: draft
   brand: "true"
