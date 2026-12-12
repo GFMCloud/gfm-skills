@@ -110,10 +110,11 @@ def close(browser):
     try:
         for context in browser.contexts:
             for page in context.pages:
+                page.wait_for_selector("html", state="attached", timeout=3000)  # page.close() hangs on a stuck page
                 page.close()
         browser.close()
     except Exception:
-        pass  # already gone; the work is done
+        pass  # stuck or already gone; playwright stops the browser when it exits
 
 
 def shots(path, count):
