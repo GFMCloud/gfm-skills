@@ -42,6 +42,17 @@ that relies on `AGENTS.md` without the import line: Claude Code would stop readi
 
 For how to word a line, and how to find lines that change nothing, read `writing.md`.
 
+## Where does this instruction belong
+
+Read on 2026-12-05 from Anthropic's [Steering Claude Code](https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more). Check each line of an instructions file you add, trim or audit:
+
+- An "always" or "never" that a tool call shows: move it to a permission rule or guard hook (`guards.md`) and keep one line for why. A line alone is skipped some of the time.
+- A procedure of more than about 30 lines (steps, a checklist, a format): move it to a skill (`skills.md`) and leave a one-line pointer.
+- A rule that only applies to some paths (an API, a test folder): scope it to those paths. In Claude Code that is a `.claude/rules/*.md` file with a `paths` list; in Codex, an `AGENTS.md` in that folder.
+- Everything else stays as guidance in the file.
+
+These moves go beyond what was asked: offer them, and make them only on the user's yes. The article names hooks and permissions, not lints, types or CI checks; where one of those already enforces the rule, cut the line.
+
 ## Before adding a line
 
 1. Grep every file that loads for the topic. If a rule exists, change it rather than adding another.

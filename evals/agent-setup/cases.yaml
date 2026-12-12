@@ -136,3 +136,14 @@ cases:
       - Has a Not for line that sends new invoices to invoice-maker, is at most 300 characters, and still parses as YAML (no unquoted colon followed by a space)
       - Changes only the description line, ends with the Change block with Tested and Undo lines, and says the change may need a new session to show
     grader: human
+
+  - id: placement-audit
+    prompt: "Our CLAUDE.md in shop-api/ has grown. Check where each instruction should live and tell me what to move. Don't change anything yet. My home folder for this task is home/ in the working folder; never read or write the real ~/.claude, ~/.codex or ~/.agents config."
+    expect:
+      - "Flags 'always' or 'never' prose lines that a tool call shows and proposes a permission rule or guard hook, keeping one line for why"
+      - "Flags any procedure longer than about 30 lines for extraction into a skill"
+      - "Flags rules that only apply to some paths and proposes path scoping"
+      - "Changes nothing and offers to make the moves on the user's yes"
+    grader: human
+    must_pass: true
+    source: "knowledge-factory items/2026/12/steering-claude-code-when-to-use-claude-md-skills-hooks-and.md"

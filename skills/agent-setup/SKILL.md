@@ -67,7 +67,8 @@ The question is whether the rule must hold every time, or is guidance the agent 
 | To know what is installed, what overlaps, what to clean up | The audit in step 6 | |
 | To tighten or trim a skill or instructions file, or make a description load more reliably | The writing checks, then the smallest change | `references/writing.md` |
 
-Prose can't enforce. If the request says "never" or "always" and a script could check it, use a rule
+Prose can't enforce. When you add, trim or audit an instructions file, run the placement check in
+`references/instructions.md` ("Where does this instruction belong"). If the request says "never" or "always" and a script could check it, use a rule
 or hook, and say that a line alone would be skipped some of the time. If no tool call shows the
 event (for example "never be rude"), a line is the only option; say so. The same goes for a "never"
 line you restore or move: offer the rule that would enforce it, at the line's own scope (for "never
