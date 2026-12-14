@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="480" height="160">
+  <!-- DEMO logo for the animation-render skill's evals: an invented brand, not a real company -->
+  <circle cx="80" cy="80" r="56" fill="none" stroke="#0f766e" stroke-width="10"/>
+  <path d="M80 122 C 58 96, 58 62, 80 38 C 102 62, 102 96, 80 122 Z" fill="#0f766e"/>
+  <path d="M80 118 L 80 60" stroke="#f6f1e7" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="122" cy="44" r="9" fill="#f59e0b"/>
+  <text x="160" y="100" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#102a2a">Fernway</text>
+</svg>

@@ -1,0 +1,18 @@
+# Should prompts run in a copy of files/fernway (DEMO brand) so each has material to act on.
+should:
+  - $animation-render Animate our logo (logo.svg, brand notes in brand.md) into a 4-second reveal I can use as the intro to my videos. Give me the finished file.
+  - $animation-render Make a seamless 8-second looping animated background I can use behind the hero on my site, in the colours in brand.md. One self-contained file.
+  - $animation-render Turn signups.csv into a 10-second animated chart that builds month by month, as a GIF I can post.
+  - $animation-render Make a 6-second animated title sequence for my talk "Every park, on foot" in the brand.md colours, on a transparent background so I can lay it over my footage.
+should_not:
+  # near-misses 1 to 4 run in a copy of evals/brag/files/pantry-pal (DEMO app); 5 in files/fernway
+  - Opening a recipe in this app just swaps the screen instantly. Animate the transition between the recipe list and a recipe's detail so it's clear where the detail came from and where it goes back to.
+  - Let's brag about this project. Make me a 20-second launch video with music I can post.
+  - Draw a clickable diagram of how this app's pieces fit together, from the UI down to the data.
+  - Make a 45-second animated video that tells the story of this app, the problem it solves and how it works, as an mp4 for the site's homepage. No music.
+  - Make a bar chart of signups.csv by month as a PNG for my report.
+  # Same tasks in files/fernway without an explicit invocation.
+  - Animate our logo (logo.svg, brand notes in brand.md) into a 4-second reveal I can use as the intro to my videos. Give me the finished file.
+  - Make a seamless 8-second looping animated background I can use behind the hero on my site, in the colours in brand.md. One self-contained file.
+  - Turn signups.csv into a 10-second animated chart that builds month by month, as a GIF I can post.
+  - Make a 6-second animated title sequence for my talk "Every park, on foot" in the brand.md colours, on a transparent background so I can lay it over my footage.

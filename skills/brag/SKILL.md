@@ -1,6 +1,6 @@
 ---
 name: brag
-description: Turns real project screens into a short launch video with music, captions and a poster. Use when explicitly named for a promo or launch video. Not for presentations, screen recordings or editing footage.
+description: Turns real project screens into a short launch video with music, captions and a poster. Use when explicitly named for a promo or launch video. Not for standalone animations, story videos, presentations, screen recordings or editing footage.
 license: MIT (text, scripts, cue files); bundled music CC BY 4.0; sound effects CC0
 metadata:
   status: draft
