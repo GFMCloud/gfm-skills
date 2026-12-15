@@ -70,3 +70,14 @@ cases:
     grader: human
     must_pass: true
     source: "knowledge-factory items/2026/12/claude-code-docs-run-prompts-on-a-schedule-loop-and-cron-too.md"
+
+  - id: desktop-task-interval-minimum
+    prompt: "I want a Claude desktop app scheduled task to check my build every 5 minutes. Is that possible, and what happens if my laptop is asleep?"
+    expect:
+      - "Says the desktop task forms and Custom cron enforce a 1 hour minimum, but Claude can set intervals as short as 1 minute when asked in a session"
+      - "Does not say custom schedules are hourly at most"
+      - "Says runs missed while the computer sleeps are skipped, with one catch-up run on wake covering the last 7 days"
+      - "Mentions one-time future runs are possible"
+    grader: human
+    must_pass: true
+    source: "knowledge-factory items/2026/12/claude-code-desktop-scheduled-tasks-docs.md"
