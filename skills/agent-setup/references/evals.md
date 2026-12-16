@@ -65,6 +65,25 @@ Not checked: <what no eval covers>
 A difference of one run in three is noise. Call it a gain only when it holds across runs and models,
 and when added text alone (a longer prompt) wouldn't explain it.
 
+## Separate evaluator for subjective or long-running work
+
+Read on 2026-12 from Anthropic's [harness design for long-running apps](https://anthropic.com/research/harness-design-long-running-apps).
+An agent grading its own work tends to praise it, and "done" with no written meaning gets declared
+early. When the work is subjective (design, writing) or runs over many steps:
+
+1. Before building, write a done contract file: what must be true, each item checkable by someone
+   who did not build it.
+2. List 3 to 5 criteria with a weight each and a pass threshold (for design: for example design
+   quality, originality, craft, function).
+3. Run a separate evaluator, a fresh session that did not build it, against the contract and
+   criteria. Tell it to be strict and to quote evidence for each score.
+4. The builder fixes what fell below the threshold, then the evaluator runs again. Stop at the
+   threshold or after about three rounds, and report what is still open.
+
+This costs far more than one agent (the post reports $9 for 20 minutes solo against $200 for 6
+hours with the full harness), so use it only when the quality gap matters. For a small, checkable
+change, the evals above are enough.
+
 ## When the change fails its evals
 
 Fix and rerun the cases that failed and all near-misses after a description change. After about
