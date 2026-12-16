@@ -63,6 +63,7 @@ The question is whether the rule must hold every time, or is guidance the agent 
 | Something that must never (or always) happen, and a tool call shows it | A permission rule or a guard hook, plus one instructions line saying why | `references/guards.md` |
 | A repeatable job done the user's way (a format, a checklist, a workflow) | A skill | `references/skills.md` |
 | To know whether a skill or rule works, or a change broke it | Evals with a baseline | `references/evals.md` |
+| Subjective or long-running work that the builder keeps calling done | A separate evaluator and a done contract | `references/evals.md` ("Separate evaluator") |
 | To know what is installed, what overlaps, what to clean up | The audit in step 6 | |
 | To tighten or trim a skill or instructions file, or make a description load more reliably | The writing checks, then the smallest change | `references/writing.md` |
 

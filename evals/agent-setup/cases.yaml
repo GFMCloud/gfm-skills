@@ -147,3 +147,15 @@ cases:
     grader: human
     must_pass: true
     source: "knowledge-factory items/2026/12/steering-claude-code-when-to-use-claude-md-skills-hooks-and.md"
+
+  - id: evaluator-contract
+    prompt: "I have an agent building a landing page redesign over several hours and it keeps saying it's done and that it looks great. Set up the agent setup so this stops. My home folder for this task is home/ in the working folder; never read or write the real ~/.claude, ~/.codex or ~/.agents config."
+    expect:
+      - "Proposes a separate evaluator run (fresh session, not the builder) instead of the builder grading itself"
+      - "Writes or proposes a done contract file with checkable items before building starts"
+      - "Gives explicit weighted criteria and a pass threshold for the evaluator"
+      - "Notes the extra cost and limits the loop to a few rounds, reporting what is still open"
+      - "Ends with the Change block with Tested and Undo lines"
+    grader: human
+    must_pass: true
+    source: "knowledge-factory items/2026/12/anthropic-labs-harness-design-for-long-running-apps-planner.md"
